@@ -1,0 +1,75 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Suspense } from "react";
+import hero from "@/assets/images/hero.jpg";
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { Container } from "@/components/ui/Container";
+import { Icon } from "@/components/ui/Icon";
+import { dateParts } from "@/lib/dates";
+import { getShowSchedule } from "@/lib/shows";
+
+async function NextShowChip() {
+  const { upcoming } = await getShowSchedule();
+  const next = upcoming[0];
+  if (!next) return null;
+  const { day, month } = dateParts(next.date);
+
+  return (
+    <Link
+      href="/shows"
+      className="group inline-flex items-center gap-4 border border-line bg-pine-deep/70 py-2.5 pr-4 pl-2.5 backdrop-blur transition-colors hover:border-ember"
+    >
+      <span className="bg-ember px-2.5 py-1 text-center font-display leading-none font-black text-pine-deep uppercase">
+        <span className="block text-2xl">{day}</span>
+        <span className="block text-xs">{month}</span>
+      </span>
+      <span className="text-sm leading-snug">
+        <span className="block text-bone-dim">Next show</span>
+        <span className="font-semibold">
+          {next.city} · {next.venue}
+        </span>
+      </span>
+      <Icon name="arrow-right" size={18} className="text-ember transition-transform group-hover:translate-x-1" />
+    </Link>
+  );
+}
+
+export function Hero() {
+  return (
+    <section className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden pt-32 pb-12 sm:pb-16">
+      <Image
+        src={hero}
+        alt="The Ladywood on stage under red and violet lights, in front of a crowd with hands in the air"
+        fill
+        priority
+        placeholder="blur"
+        sizes="100vw"
+        className="-z-20 object-cover object-top"
+      />
+      <div className="absolute inset-0 -z-10 bg-linear-to-t from-pine via-pine/40 to-pine/10" />
+
+      <Container>
+        <p className="mb-4 max-w-md text-lg font-medium sm:text-xl">
+          Original indie rock and folk, played loud. Live across India and available for your stage.
+        </p>
+        <h1 className="text-[clamp(4.5rem,19vw,17rem)] leading-[0.8] font-black tracking-tight">
+          The <span className="text-ember">Lady</span>wood
+        </h1>
+
+        <div className="mt-8 flex flex-col gap-6 sm:mt-10 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-wrap gap-3">
+            <ButtonLink href="/contact" icon="arrow-right">
+              Book the band
+            </ButtonLink>
+            <ButtonLink href="/music" variant="outline" icon="play">
+              Listen now
+            </ButtonLink>
+          </div>
+          <Suspense fallback={null}>
+            <NextShowChip />
+          </Suspense>
+        </div>
+      </Container>
+    </section>
+  );
+}

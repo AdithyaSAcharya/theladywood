@@ -1,0 +1,103 @@
+import { ContactForm } from "@/components/features/contact/ContactForm";
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { Container } from "@/components/ui/Container";
+import { Icon } from "@/components/ui/Icon";
+import { PageHero } from "@/components/ui/PageHero";
+import { SocialLinks } from "@/components/ui/SocialLinks";
+import { SITE_CONFIG, SOCIAL_LINKS, whatsappHref } from "@/config/site";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata({
+  title: "Contact and bookings",
+  description:
+    "Book The Ladywood for your festival, venue, wedding, corporate or private event. Send an enquiry, email us or message us on WhatsApp.",
+  path: "/contact",
+});
+
+const WHAT_HELPS = [
+  "Your event date and city",
+  "The kind of event and roughly how many guests",
+  "How long you'd like us to play",
+  "Whether the venue has sound and lights",
+];
+
+export default function ContactPage() {
+  return (
+    <>
+      <PageHero
+        label="Contact and bookings"
+        title="Let's make some noise"
+        intro="Tell us about your event and we'll come back with availability and a quote, usually within two working days."
+      />
+
+      <section aria-label="Enquiry form and contact details" className="py-16 sm:py-24">
+        <Container className="grid gap-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-20">
+          <div>
+            <h2 className="mb-8 text-5xl sm:text-6xl">Booking enquiry</h2>
+            <ContactForm whatsappHref={whatsappHref()} email={SITE_CONFIG.email} />
+          </div>
+
+          <aside className="space-y-10 lg:pt-4">
+            <div className="bg-pine-deep p-7">
+              <h2 className="text-4xl">Faster on WhatsApp</h2>
+              <p className="mt-3 text-bone/85">Quick question or a date that&apos;s close? Message us directly.</p>
+              <ButtonLink href={whatsappHref()} variant="whatsapp" icon="whatsapp" className="mt-6 w-full">
+                Chat on WhatsApp
+              </ButtonLink>
+            </div>
+
+            <div>
+              <h2 className="mb-4 font-sans text-base font-semibold tracking-normal text-ember normal-case">
+                Direct contact
+              </h2>
+              <ul className="space-y-3 text-lg">
+                <li>
+                  <a
+                    href={`mailto:${SITE_CONFIG.email}`}
+                    className="inline-flex items-center gap-3 break-all hover:text-ember"
+                  >
+                    <Icon name="mail" className="shrink-0" />
+                    {SITE_CONFIG.email}
+                  </a>
+                </li>
+                <li>
+                  <a href={SITE_CONFIG.phoneHref} className="inline-flex items-center gap-3 hover:text-ember">
+                    <Icon name="phone" />
+                    {SITE_CONFIG.phoneDisplay}
+                  </a>
+                </li>
+                <li className="inline-flex items-center gap-3 text-bone/85">
+                  <Icon name="pin" />
+                  Based in {SITE_CONFIG.homeCity}, touring everywhere
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="mb-4 font-sans text-base font-semibold tracking-normal text-ember normal-case">
+                What helps us quote
+              </h2>
+              <ul className="space-y-2 text-bone/85">
+                {WHAT_HELPS.map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <span aria-hidden="true" className="text-ember">
+                      ✺
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="mb-4 font-sans text-base font-semibold tracking-normal text-ember normal-case">
+                Follow the band
+              </h2>
+              <SocialLinks links={SOCIAL_LINKS} owner={SITE_CONFIG.name} />
+            </div>
+          </aside>
+        </Container>
+      </section>
+    </>
+  );
+}

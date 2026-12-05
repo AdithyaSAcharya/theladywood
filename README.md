@@ -1,36 +1,102 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Ladywood — official website
 
-## Getting Started
+The band's website: homepage, band story, member profiles, shows, music and videos, photo gallery, testimonials, and a booking form that emails the band. There is also a WhatsApp button on every page.
 
-First, run the development server:
+Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript (strict) and Tailwind CSS 4.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then fill in the values
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Script              | What it does                     |
+| ------------------- | -------------------------------- |
+| `npm run dev`       | Development server               |
+| `npm run build`     | Production build                 |
+| `npm start`         | Serve the production build       |
+| `npm run lint`      | ESLint (`next/core-web-vitals`)  |
+| `npm run typecheck` | TypeScript, no emit              |
+| `npm run format`    | Prettier (with Tailwind sorting) |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Pages
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Route          | Content                                                                                                        |
+| -------------- | -------------------------------------------------------------------------------------------------------------- |
+| `/`            | Hero, next show, intro and stats, upcoming shows, latest release, photos, testimonials, booking call to action |
+| `/about`       | Story, genre and sound, milestones, achievements, vision, line-up                                              |
+| `/band`        | All members                                                                                                    |
+| `/band/[slug]` | One member: photo, role, instruments, bio, influences, social links                                            |
+| `/shows`       | Upcoming shows (venue, city, times, tickets, map) and past shows                                               |
+| `/music`       | Releases with Spotify players, YouTube videos, SoundCloud                                                      |
+| `/gallery`     | Live, photoshoot and promo photos with filters and a full-screen viewer                                        |
+| `/contact`     | Booking enquiry form, WhatsApp, email, phone, socials                                                          |
 
-## Learn More
+SEO: per-page titles, descriptions and canonical URLs, `sitemap.xml`, `robots.txt`, a generated social share image, and schema.org data (`MusicGroup`, `Person`, `MusicEvent`).
 
-To learn more about Next.js, take a look at the following resources:
+## Editing content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+All words, dates and pictures live in a few files, so updating the site never means touching components.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| What                                                  | Where                         |
+| ----------------------------------------------------- | ----------------------------- |
+| Band name, email, phone, WhatsApp, socials, time zone | `src/config/site.ts`          |
+| Intro, story, stats, milestones, achievements, vision | `src/content/band.ts`         |
+| Members                                               | `src/content/members.ts`      |
+| Shows                                                 | `src/content/shows.ts`        |
+| Releases, videos, SoundCloud                          | `src/content/music.ts`        |
+| Gallery                                               | `src/content/gallery.ts`      |
+| Testimonials                                          | `src/content/testimonials.ts` |
+| Enquiry types and budget ranges                       | `src/constants/enquiry.ts`    |
+| Photos                                                | `src/assets/images/`          |
 
-## Deploy on Vercel
+- **Shows** use local dates (`"2027-01-16"`) in the time zone set in `site.ts`. Past shows move to "Past shows" on their own; the schedule refreshes hourly, so no redeploy is needed.
+- **Photos** are imported in the content files, which gives blurred placeholders and optimised sizes automatically. Replace a file with the same name, or add a new one and import it. Write a real description in `alt`.
+- **Players** load only when a visitor presses play, which keeps pages fast. Replace each `REPLACE_ME` in `src/content/music.ts` with the Spotify album or track ID, the YouTube video ID, or the SoundCloud URL. Until then the poster says the player will appear once the link is added.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Booking emails
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The form posts to `/api/contact`, which validates every field again on the server, ignores bots through a hidden honeypot field, and sends the enquiry through [Resend](https://resend.com). Replying to the email replies to the person who sent it.
+
+Set in your hosting environment:
+
+- `RESEND_API_KEY` — from Resend
+- `CONTACT_FROM_EMAIL` — a sender on a domain verified in Resend, e.g. `The Ladywood <website@theladywood.com>`
+- `CONTACT_TO_EMAIL` — where enquiries go (comma-separate several)
+- `NEXT_PUBLIC_SITE_URL` — the live URL, used for canonical links and the sitemap
+
+Without the Resend settings, development logs enquiries to the terminal, and production shows the visitor a message with the email address and WhatsApp link instead.
+
+## Before launch
+
+- [ ] Replace every placeholder in `src/config/site.ts`: email, phone, WhatsApp number, social links, site URL
+- [ ] Replace the sample band story, members, shows and releases in `src/content/`
+- [ ] Replace the placeholder artwork in `src/assets/images/` with real photography
+- [ ] Replace the sample testimonials with real quotes, used with permission
+- [ ] Add the Spotify, YouTube and SoundCloud IDs in `src/content/music.ts`
+- [ ] Set `isSampleContent: false` in `src/config/site.ts` to remove the preview notice
+- [ ] Set the environment variables above and send a test enquiry
+- [ ] Submit `https://<your-domain>/sitemap.xml` in Google Search Console
+
+## Deploy
+
+Vercel is the reference target: import the repository, add the environment variables, and deploy. Any host that runs `next start` works too.
+
+## Project layout
+
+```
+src/
+  app/                 routes, metadata files, API route
+  components/
+    ui/                small building blocks (buttons, icons, headings)
+    layout/            header, navigation, footer, WhatsApp button
+    features/          sections grouped by area (home, shows, music, gallery, contact, members)
+  config/              site settings
+  constants/           form options and limits
+  content/             all editable copy and data
+  lib/                 dates, shows, embeds, validation, email, structured data
+  types/               shared types
+  assets/images/       photos imported by the content files
+```
