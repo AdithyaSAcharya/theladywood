@@ -21,6 +21,11 @@ export async function MemberProfile({ params }: MemberProfileProps) {
   if (!member) notFound();
 
   const others = MEMBERS.filter((other) => other.slug !== member.slug);
+  const facts = [
+    { label: "Hometown", value: member.hometown },
+    { label: "In the band since", value: member.joined?.toString() },
+    { label: "Influences", value: member.influences?.join(", ") },
+  ].filter((fact): fact is { label: string; value: string } => Boolean(fact.value));
 
   return (
     <>
@@ -64,25 +69,21 @@ export async function MemberProfile({ params }: MemberProfileProps) {
             ))}
           </div>
 
-          <dl className="mt-10 grid gap-px bg-line sm:grid-cols-3" {...reveal("up")}>
-            <div className="bg-pine py-4 pr-4">
-              <dt className="text-sm text-bone-dim">Hometown</dt>
-              <dd className="mt-1 text-lg font-semibold">{member.hometown}</dd>
-            </div>
-            <div className="bg-pine py-4 pr-4">
-              <dt className="text-sm text-bone-dim">In the band since</dt>
-              <dd className="mt-1 text-lg font-semibold">{member.joined}</dd>
-            </div>
-            <div className="bg-pine py-4 pr-4">
-              <dt className="text-sm text-bone-dim">Influences</dt>
-              <dd className="mt-1 text-lg font-semibold">{member.influences.join(", ")}</dd>
-            </div>
-          </dl>
+          {facts.length > 0 && (
+            <dl className="mt-10 grid gap-px bg-line sm:grid-cols-3" {...reveal("up")}>
+              {facts.map((fact) => (
+                <div key={fact.label} className="bg-pine py-4 pr-4">
+                  <dt className="text-sm text-bone-dim">{fact.label}</dt>
+                  <dd className="mt-1 text-lg font-semibold">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
 
           {member.socials.length > 0 && (
             <div className="mt-10" {...reveal("up", 100)}>
               <h2 className="mb-4 font-sans text-base font-semibold tracking-normal normal-case">
-                Follow {member.name.split(" ")[0]}
+                Follow {member.shortName}
               </h2>
               <SocialLinks links={member.socials} owner={member.name} />
             </div>

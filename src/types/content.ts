@@ -16,15 +16,18 @@ export interface NavItem {
 export interface Member {
   slug: string;
   name: string;
+  /** What fans call them, e.g. "Priya" for "Dr. Priya Andrew". */
+  shortName: string;
   role: string;
   instruments: string[];
   image: StaticImageData;
   imageAlt: string;
   shortBio: string;
   bio: string[];
-  influences: string[];
-  joined: number;
-  hometown: string;
+  /** Optional facts: the profile only shows the ones that are filled in. */
+  influences?: string[];
+  joined?: number;
+  hometown?: string;
   socials: SocialLink[];
 }
 

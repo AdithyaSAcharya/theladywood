@@ -20,7 +20,7 @@ export const BAND_STORY: string[] = [
 
 export const BAND_SOUND = {
   genres: ["Indian Classical", "Contemporary Rock", "Fusion", "Live sets"],
-  text: "Indian Classical soul, Contemporary Rock energy: melodies rooted in raga and classical phrasing, carried by driving guitars and drums. On our own nights we play our originals at full volume; for private events we also bring a curated set, arranged in our sound and paced to the evening.",
+  text: "Indian Classical soul, Contemporary Rock energy: melodies rooted in raga and classical phrasing, carried by bass, drums, keys and flute. On our own nights we play our originals at full volume; for private events we also bring a curated set, arranged in our sound and paced to the evening.",
 };
 
 export const BAND_VISION =

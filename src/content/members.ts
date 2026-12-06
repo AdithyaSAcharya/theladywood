@@ -1,82 +1,69 @@
 import type { Member } from "@/types/content";
-import aria from "@/assets/images/members/aria.jpg";
-import kabir from "@/assets/images/members/kabir.jpg";
-import tara from "@/assets/images/members/tara.jpg";
-import nikhil from "@/assets/images/members/nikhil.jpg";
+import bhuvana from "@/assets/images/members/bhuvana.jpg";
+import prarthana from "@/assets/images/members/prarthana.jpg";
+import priya from "@/assets/images/members/priya.jpg";
+import varsha from "@/assets/images/members/varsha.jpg";
 
-// Sample content: replace names, bios, photos and handles with the real line-up.
+// Names, roles, handles and bios come from the band's own Instagram introductions.
+// The photos are placeholders until the real portraits are added.
 
 export const MEMBERS: Member[] = [
   {
-    slug: "aria-fernandes",
-    name: "Aria Fernandes",
-    role: "Lead vocals",
-    instruments: ["Vocals", "Rhythm guitar"],
-    image: aria,
-    imageAlt: "Portrait of Aria Fernandes, lead vocalist of The Ladywood, lit in warm red light",
-    shortBio: "Writes most of the lyrics and leads the room from the first chorus.",
+    slug: "prarthana",
+    name: "Prarthana",
+    shortName: "Prarthana",
+    role: "Bass",
+    instruments: ["Bass guitar"],
+    image: prarthana,
+    imageAlt: "Placeholder silhouette where Prarthana's photo will go",
+    shortBio: "From tight grooves to walking bass, the foundation of our sound.",
     bio: [
-      "Aria grew up singing in a church choir and spent her teens learning every song on her father's folk and classic-rock records. She co-founded The Ladywood in 2019 and writes most of the band's lyrics.",
-      "On stage she is the band's conductor — reading the crowd, stretching a chorus when the room wants more and bringing it down to a whisper when it doesn't.",
+      "From tight grooves to walking bass lines, Prarthana holds down the low end of The Ladywood.",
+      "With her on bass, the foundation of our sound got stronger.",
     ],
-    influences: ["Florence Welch", "Joni Mitchell", "Lucky Ali"],
-    joined: 2019,
-    hometown: "Goa",
-    socials: [{ platform: "instagram", label: "Instagram", href: "https://www.instagram.com/" }],
+    socials: [{ platform: "instagram", label: "Instagram", href: "https://www.instagram.com/prarthanamelody/" }],
   },
   {
-    slug: "kabir-menon",
-    name: "Kabir Menon",
-    role: "Lead guitar",
-    instruments: ["Electric guitar", "Acoustic guitar", "Mandolin"],
-    image: kabir,
-    imageAlt: "Portrait of Kabir Menon, lead guitarist of The Ladywood, lit in soft green light",
-    shortBio: "Builds the band's wall of guitars and most of its hooks.",
-    bio: [
-      "Kabir taught himself guitar from live bootlegs and still plays with the curiosity of someone who thinks the next great riff is one pedal away. He co-founded the band with Aria and arranges most of its songs.",
-      "Away from the stage he produces the band's records and runs a small home studio where most of the demos begin.",
-    ],
-    influences: ["The Edge", "Johnny Marr", "Prasanna"],
-    joined: 2019,
-    hometown: "Kochi",
-    socials: [
-      { platform: "instagram", label: "Instagram", href: "https://www.instagram.com/" },
-      { platform: "youtube", label: "YouTube", href: "https://www.youtube.com/" },
-    ],
-  },
-  {
-    slug: "tara-dsouza",
-    name: "Tara D'Souza",
-    role: "Bass and vocals",
-    instruments: ["Bass guitar", "Backing vocals", "Keys"],
-    image: tara,
-    imageAlt: "Portrait of Tara D'Souza, bassist of The Ladywood, lit in violet light",
-    shortBio: "Holds down the groove and the high harmony at the same time.",
-    bio: [
-      "Tara came to The Ladywood from the city's jazz and funk scene, and brought the groove with her. She joined after a jam session that ran three hours past closing time.",
-      "She sings the high harmony on almost every chorus and handles keys on the band's slower songs.",
-    ],
-    influences: ["Carol Kaye", "Esperanza Spalding", "Tal Wilkenfeld"],
-    joined: 2019,
-    hometown: "Mangaluru",
-    socials: [{ platform: "instagram", label: "Instagram", href: "https://www.instagram.com/" }],
-  },
-  {
-    slug: "nikhil-rao",
-    name: "Nikhil Rao",
+    slug: "priya-andrew",
+    name: "Dr. Priya Andrew",
+    shortName: "Priya",
     role: "Drums",
-    instruments: ["Drums", "Percussion"],
-    image: nikhil,
-    imageAlt: "Portrait of Nikhil Rao, drummer of The Ladywood, lit in cool blue light",
-    shortBio: "The engine room — part metronome, part thunderstorm.",
+    instruments: ["Drums"],
+    image: priya,
+    imageAlt: "Placeholder silhouette where Dr. Priya Andrew's photo will go",
+    shortBio: "The powerhouse behind the kit.",
+    bio: ["Dr. Priya Andrew is the powerhouse behind the kit.", "Get ready for some serious rhythm."],
+    socials: [{ platform: "instagram", label: "Instagram", href: "https://www.instagram.com/dr_priya_drums/" }],
+  },
+  {
+    slug: "bhuvana",
+    name: "Bhuvana",
+    shortName: "Bhuvana",
+    role: "Keys",
+    instruments: ["Piano", "Synths"],
+    image: bhuvana,
+    imageAlt: "Placeholder silhouette where Bhuvana's photo will go",
+    shortBio: "Our “key” to success, from soulful melodies to epic synths.",
     bio: [
-      "Nikhil trained in Carnatic percussion before falling for rock drumming, and his playing still carries the rhythmic detail of both. He joined the band in 2020 and has not missed a show since.",
-      "He also runs the band's live sound and stage plan, which is why our changeovers are famously quick.",
+      "Bhuvana is our “key” to success.",
+      "From soulful melodies to epic synths, she brings both ends of the keyboard to every set.",
     ],
-    influences: ["Dave Grohl", "Questlove", "Sivamani"],
-    joined: 2020,
-    hometown: "Bengaluru",
-    socials: [{ platform: "instagram", label: "Instagram", href: "https://www.instagram.com/" }],
+    socials: [{ platform: "instagram", label: "Instagram", href: "https://www.instagram.com/bhuvi_piano7/" }],
+  },
+  {
+    slug: "varsha",
+    name: "Varsha",
+    shortName: "Varsha",
+    role: "Flute",
+    instruments: ["Flute"],
+    image: varsha,
+    imageAlt: "Placeholder silhouette where Varsha's photo will go",
+    shortBio: "An incredibly talented flute player, from classical grace to modern flair.",
+    bio: [
+      "Varsha is an incredibly talented flute player.",
+      "From classical grace to modern flair, her flute carries the Indian Classical soul of The Ladywood's sound.",
+    ],
+    socials: [{ platform: "instagram", label: "Instagram", href: "https://www.instagram.com/varsha.b.acharya/" }],
   },
 ];
 
