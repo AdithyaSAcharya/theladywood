@@ -47,7 +47,7 @@ export function Lightbox({ images, index, onIndexChange, onClose }: LightboxProp
       onClick={(event) => event.target === dialogRef.current && dialogRef.current?.close()}
       className="m-0 h-dvh max-h-none w-screen max-w-none bg-pine-deep/95 p-0 text-bone backdrop:bg-black/80"
     >
-      <div className="flex h-full flex-col">
+      <div className="flex h-full animate-fade-in flex-col">
         <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <p className="text-sm text-bone-dim" aria-live="polite">
             {index + 1} / {count}
@@ -71,7 +71,7 @@ export function Lightbox({ images, index, onIndexChange, onClose }: LightboxProp
             fill
             placeholder="blur"
             sizes="100vw"
-            className="object-contain"
+            className="animate-fade-in object-contain"
           />
         </figure>
 

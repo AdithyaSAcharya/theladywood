@@ -1,0 +1,137 @@
+/**
+ * up    — fades in while rising
+ * fade  — fades in
+ * scale — fades in while growing slightly
+ * clip  — wipes up from the bottom edge (photos)
+ * rise  — slides up from behind a mask; put it inside an overflow-hidden parent (titles)
+ * line  — draws from left to right; give it origin-left (dividers)
+ */
+export type RevealVariant = "up" | "fade" | "scale" | "clip" | "rise" | "line";
+
+type RevealAttributes = { "data-reveal": RevealVariant; "data-reveal-delay"?: string };
+
+/**
+ * Marks an element to animate in when it scrolls into view.
+ * Spread onto any element: <div {...reveal("clip", 120)}>.
+ * Keep it off elements that are already animated or transformed by CSS.
+ */
+export function reveal(variant: RevealVariant = "up", delayMs = 0): RevealAttributes {
+  return delayMs > 0 ? { "data-reveal": variant, "data-reveal-delay": String(delayMs) } : { "data-reveal": variant };
+}
+
+/** Marks a list whose direct children reveal one after another. */
+export function revealStagger(variant: RevealVariant = "up"): { "data-reveal-stagger": RevealVariant } {
+  return { "data-reveal-stagger": variant };
+}
+
+/**
+ * Runs in the browser before first paint (inlined into <head>), so it must be
+ * self-contained: no imports, no outer variables.
+ *
+ * It never changes attributes or classes on elements React renders, so it
+ * can't cause hydration mismatches. Reveals use the Web Animations API, whose
+ * end state (fill: "both") overrides the CSS that hides the element.
+ */
+function revealRuntime() {
+  const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
+  const STAGGER_MS = 90;
+  const FRAMES: Record<string, Keyframe[]> = {
+    up: [
+      { opacity: 0, transform: "translateY(36px)" },
+      { opacity: 1, transform: "none" },
+    ],
+    fade: [{ opacity: 0 }, { opacity: 1 }],
+    scale: [
+      { opacity: 0, transform: "scale(0.94)" },
+      { opacity: 1, transform: "none" },
+    ],
+    clip: [{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0 0 0 0)" }],
+    rise: [{ transform: "translateY(105%)" }, { transform: "none" }],
+    line: [{ transform: "scaleX(0)" }, { transform: "none" }],
+  };
+  const SELECTOR = "[data-reveal],[data-reveal-stagger]";
+
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) return; // Hiding CSS only applies with no-preference, so content is already visible.
+
+  if (!("IntersectionObserver" in window) || !("animate" in Element.prototype)) {
+    const fallback = document.createElement("style");
+    fallback.textContent =
+      "[data-reveal],[data-reveal-stagger]>*{opacity:1!important;clip-path:none!important;transform:none!important}";
+    document.head.appendChild(fallback);
+    return;
+  }
+
+  function play(el: Element, variant: string, delay: number) {
+    el.animate(FRAMES[variant] || FRAMES.up, {
+      duration: variant === "clip" || variant === "line" ? 1200 : 950,
+      delay: delay,
+      easing: EASE,
+      fill: "both",
+    });
+  }
+
+  function show(el: HTMLElement) {
+    const delay = Number(el.dataset.revealDelay || 0);
+    if (el.dataset.reveal !== undefined) play(el, el.dataset.reveal, delay);
+    if (el.dataset.revealStagger !== undefined) {
+      const children = el.children;
+      for (let i = 0; i < children.length; i++) {
+        play(children[i], el.dataset.revealStagger, delay + i * STAGGER_MS);
+      }
+    }
+  }
+
+  const seen = new WeakSet<Element>();
+  // Observed element -> the elements it reveals.
+  const pending = new Map<Element, HTMLElement[]>();
+  const io = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        io.unobserve(entry.target);
+        (pending.get(entry.target) || []).forEach(show);
+        pending.delete(entry.target);
+      });
+    },
+    { rootMargin: "0px 0px -8% 0px" },
+  );
+
+  function watch(el: HTMLElement) {
+    if (seen.has(el)) return;
+    seen.add(el);
+    // A "rise" starts pushed out of its overflow-hidden mask, so it never intersects
+    // on its own: watch the mask instead.
+    const target = el.dataset.reveal === "rise" && el.parentElement ? el.parentElement : el;
+    const list = pending.get(target);
+    if (list) list.push(el);
+    else {
+      pending.set(target, [el]);
+      io.observe(target);
+    }
+  }
+
+  function scan(root: Element) {
+    if (root.matches(SELECTOR)) watch(root as HTMLElement);
+    root.querySelectorAll<HTMLElement>(SELECTOR).forEach(watch);
+  }
+
+  // Catches elements as the HTML streams in, and pages rendered on navigation.
+  new MutationObserver(function (mutations) {
+    mutations.forEach(function (mutation) {
+      mutation.addedNodes.forEach(function (node) {
+        if (node.nodeType === 1) scan(node as Element);
+      });
+    });
+  }).observe(document.documentElement, { childList: true, subtree: true });
+
+  document.addEventListener("DOMContentLoaded", function () {
+    scan(document.documentElement);
+  });
+}
+
+export const REVEAL_SCRIPT = `(${revealRuntime.toString()})();`;
+
+/** Shows everything when JavaScript is off. */
+export const REVEAL_NOSCRIPT_CSS =
+  "<style>[data-reveal],[data-reveal-stagger]>*{opacity:1!important;clip-path:none!important;transform:none!important}</style>";

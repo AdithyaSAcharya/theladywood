@@ -48,7 +48,7 @@ export function MainNav({ items }: MainNavProps) {
                 <Link
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`font-display text-xl font-bold tracking-wide uppercase transition-colors hover:text-ember ${
+                  className={`link-draw pb-0.5 font-display text-xl font-bold tracking-wide uppercase hover:text-ember ${
                     active ? "text-ember" : "text-bone"
                   }`}
                 >
@@ -77,29 +77,37 @@ export function MainNav({ items }: MainNavProps) {
       {open && (
         <div
           id="mobile-menu"
-          className="absolute inset-x-0 top-full h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-line bg-pine-deep lg:hidden"
+          className="absolute inset-x-0 top-full h-[calc(100dvh-4.5rem)] animate-menu-in overflow-y-auto border-t border-line bg-pine-deep lg:hidden"
         >
           <nav aria-label="Mobile" className="flex min-h-full flex-col px-5 pt-4 pb-16 sm:px-8">
             <ul className="flex-1">
-              {items.map((item) => {
+              {items.map((item, index) => {
                 const active = isActive(pathname, item.href);
                 return (
-                  <li key={item.href} className="border-b border-line">
+                  <li
+                    key={item.href}
+                    className="animate-fade-up border-b border-line"
+                    style={{ animationDelay: `${120 + index * 55}ms` }}
+                  >
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`flex items-center justify-between py-4 font-display text-5xl font-extrabold uppercase ${
+                      className={`group flex items-center justify-between py-4 font-display text-5xl font-extrabold uppercase ${
                         active ? "text-ember" : "text-bone"
                       }`}
                     >
                       {item.label}
-                      <Icon name="arrow-right" size={28} />
+                      <Icon
+                        name="arrow-right"
+                        size={28}
+                        className="transition-transform duration-500 ease-(--ease-out-expo) group-hover:translate-x-1.5"
+                      />
                     </Link>
                   </li>
                 );
               })}
             </ul>
-            <Link href="/contact" className={`${buttonClass("primary")} mt-8 w-full`}>
+            <Link href="/contact" className={`${buttonClass("primary")} mt-8 w-full animate-fade-up anim-delay-500`}>
               Book the band
             </Link>
           </nav>

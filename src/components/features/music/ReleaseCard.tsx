@@ -1,5 +1,6 @@
 import { EmbedPlayer } from "@/components/features/music/EmbedPlayer";
 import { Icon } from "@/components/ui/Icon";
+import { reveal } from "@/lib/motion/reveal";
 import type { Release } from "@/types/content";
 
 interface ReleaseCardProps {
@@ -10,15 +11,17 @@ interface ReleaseCardProps {
 export function ReleaseCard({ release, headingLevel: Heading = "h3" }: ReleaseCardProps) {
   return (
     <article className="grid gap-8 border-b border-line py-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12">
-      <EmbedPlayer
-        source={release.embed}
-        title={release.title}
-        poster={release.cover}
-        posterAlt={release.coverAlt}
-        shape="square"
-      />
+      <div {...reveal("clip")}>
+        <EmbedPlayer
+          source={release.embed}
+          title={release.title}
+          poster={release.cover}
+          posterAlt={release.coverAlt}
+          shape="square"
+        />
+      </div>
 
-      <div className="flex flex-col">
+      <div className="flex flex-col" {...reveal("up", 150)}>
         <p className="font-semibold text-ember">
           {release.type} · {release.year}
         </p>

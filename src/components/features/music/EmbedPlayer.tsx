@@ -32,7 +32,7 @@ export function EmbedPlayer({ source, title, poster, posterAlt, shape = "video" 
       <iframe
         src={embedSrc(source)}
         title={`${title} on ${provider}`}
-        className={`w-full border-0 bg-pine-deep ${isAudio ? "h-[352px]" : aspect}`}
+        className={`w-full animate-fade-in border-0 bg-pine-deep ${isAudio ? "h-[352px]" : aspect}`}
         allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
         allowFullScreen
         loading="lazy"
@@ -48,7 +48,7 @@ export function EmbedPlayer({ source, title, poster, posterAlt, shape = "video" 
         fill
         placeholder="blur"
         sizes="(min-width: 1024px) 40vw, 100vw"
-        className="object-cover"
+        className="object-cover transition-transform duration-[1.4s] ease-(--ease-out-expo) group-hover:scale-105"
       />
       <div className="absolute inset-0 bg-linear-to-t from-pine-deep/85 via-transparent to-transparent" />
       {configured ? (
@@ -58,7 +58,7 @@ export function EmbedPlayer({ source, title, poster, posterAlt, shape = "video" 
           className="absolute inset-0 flex items-end justify-start p-5 text-left"
           aria-label={`Play ${title} on ${provider}`}
         >
-          <span className="inline-flex items-center gap-3 bg-ember py-3 pr-5 pl-4 font-display text-lg font-extrabold text-pine-deep uppercase transition-colors group-hover:bg-bone">
+          <span className="inline-flex items-center gap-3 bg-ember py-3 pr-5 pl-4 font-display text-lg font-extrabold text-pine-deep uppercase transition-colors group-hover:animate-pulse-ring group-hover:bg-bone">
             <Icon name="play" size={22} />
             Play on {provider}
           </span>

@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/ui/PageHero";
 import { MEMBERS } from "@/content/members";
 import { pageMetadata } from "@/lib/metadata";
+import { revealStagger } from "@/lib/motion/reveal";
 
 export const metadata = pageMetadata({
   title: "Band members",
@@ -24,7 +25,7 @@ export default function BandPage() {
       />
       <section aria-label="Band members" className="py-20 sm:py-28">
         <Container>
-          <ul className="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4" {...revealStagger()}>
             {MEMBERS.map((member, index) => (
               <li key={member.slug}>
                 <MemberCard member={member} priority={index < 2} />

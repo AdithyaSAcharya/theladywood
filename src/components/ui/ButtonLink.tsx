@@ -4,15 +4,17 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 
 type Variant = "primary" | "outline" | "ghost" | "whatsapp";
 
+// Filled and outlined buttons get a colour sweep on hover (see .btn-sweep in motion.css).
 const VARIANT_CLASS: Record<Variant, string> = {
-  primary: "bg-ember text-pine-deep hover:bg-bone",
-  outline: "border-2 border-bone text-bone hover:bg-bone hover:text-pine-deep",
-  ghost: "text-bone underline decoration-ember decoration-2 underline-offset-8 hover:text-ember px-0!",
-  whatsapp: "bg-whatsapp text-pine-deep hover:bg-bone",
+  primary: "btn-sweep bg-ember text-pine-deep",
+  outline: "btn-sweep border-2 border-bone text-bone hover:text-pine-deep",
+  ghost:
+    "text-bone underline decoration-ember decoration-2 underline-offset-8 hover:text-ember px-0! [&_svg]:transition-[translate] [&_svg]:duration-500 hover:[&_svg]:translate-x-1",
+  whatsapp: "btn-sweep bg-whatsapp text-pine-deep",
 };
 
 export const buttonClass = (variant: Variant = "primary") =>
-  `inline-flex min-h-12 items-center justify-center gap-2.5 px-6 font-display text-lg font-extrabold uppercase tracking-wide transition-colors ${VARIANT_CLASS[variant]}`;
+  `inline-flex min-h-12 items-center justify-center gap-2.5 px-6 font-display text-lg font-extrabold uppercase tracking-wide transition-colors duration-300 ${VARIANT_CLASS[variant]}`;
 
 interface ButtonLinkProps {
   href: string;

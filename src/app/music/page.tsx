@@ -9,6 +9,7 @@ import { SocialLinks } from "@/components/ui/SocialLinks";
 import { SITE_CONFIG, SOCIAL_LINKS } from "@/config/site";
 import { RELEASES, SOUNDCLOUD_EMBED, VIDEOS } from "@/content/music";
 import { pageMetadata } from "@/lib/metadata";
+import { reveal, revealStagger } from "@/lib/motion/reveal";
 
 export const metadata = pageMetadata({
   title: "Music and videos",
@@ -49,7 +50,7 @@ export default function MusicPage() {
       <section aria-labelledby="videos-title" className="bg-pine-deep py-20 sm:py-28">
         <Container>
           <SectionHeading id="videos-title" label="Watch" title="Videos" />
-          <ul className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-10 md:grid-cols-2 lg:grid-cols-3" {...revealStagger()}>
             {VIDEOS.map((video) => (
               <li key={video.id}>
                 <EmbedPlayer
@@ -69,21 +70,27 @@ export default function MusicPage() {
       <section aria-labelledby="soundcloud-title" className="py-20 sm:py-28">
         <Container className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-16">
           <div>
-            <p className="mb-3 font-semibold text-ember">SoundCloud</p>
-            <h2 id="soundcloud-title" className="text-6xl sm:text-7xl">
-              Demos and live cuts
+            <p className="mb-3 font-semibold text-ember" {...reveal("fade")}>
+              SoundCloud
+            </p>
+            <h2 id="soundcloud-title" className="overflow-hidden pb-1 text-6xl sm:text-7xl">
+              <span className="block" {...reveal("rise", 80)}>
+                Demos and live cuts
+              </span>
             </h2>
-            <p className="mt-5 text-lg text-bone/85">
+            <p className="mt-5 text-lg text-bone/85" {...reveal("up", 150)}>
               Rough mixes, rehearsal-room recordings and live takes that never made a record. New uploads land here
               first.
             </p>
           </div>
-          <EmbedPlayer
-            source={SOUNDCLOUD_EMBED}
-            title="The Ladywood"
-            poster={soundcloudPoster}
-            posterAlt="The Ladywood artwork: a pale moon over a dark forest"
-          />
+          <div {...reveal("clip", 100)}>
+            <EmbedPlayer
+              source={SOUNDCLOUD_EMBED}
+              title="The Ladywood"
+              poster={soundcloudPoster}
+              posterAlt="The Ladywood artwork: a pale moon over a dark forest"
+            />
+          </div>
         </Container>
       </section>
     </>

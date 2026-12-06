@@ -1,4 +1,5 @@
 import { ShowRow } from "@/components/features/shows/ShowRow";
+import { revealStagger } from "@/lib/motion/reveal";
 import type { Show } from "@/types/content";
 
 interface ShowListProps {
@@ -18,7 +19,7 @@ export function ShowList({
     return <p className="border-y border-line py-10 text-lg text-bone/80">{emptyMessage}</p>;
   }
   return (
-    <ol>
+    <ol {...revealStagger()}>
       {shows.map((show) => (
         <ShowRow key={show.id} show={show} past={past} detailed={detailed} />
       ))}

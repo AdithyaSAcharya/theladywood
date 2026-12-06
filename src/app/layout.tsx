@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { REVEAL_NOSCRIPT_CSS, REVEAL_SCRIPT } from "@/lib/motion/reveal";
 import { musicGroupJsonLd } from "@/lib/structured-data";
 import "./globals.css";
 
@@ -59,6 +60,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${bigShoulders.variable} ${instrumentSans.variable}`}>
+      <head>
+        {/* Scroll reveals: runs before first paint, never touches React-managed markup. */}
+        <script dangerouslySetInnerHTML={{ __html: REVEAL_SCRIPT }} />
+        <noscript dangerouslySetInnerHTML={{ __html: REVEAL_NOSCRIPT_CSS }} />
+      </head>
       <body className="grain flex min-h-svh flex-col">
         <a
           href="#main"

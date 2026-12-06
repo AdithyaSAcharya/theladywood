@@ -21,10 +21,8 @@ function TicketAction({ show }: { show: Show }) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`${label} for ${show.city}, ${formatLongDate(show.date)}`}
-        className={`inline-flex min-h-11 items-center gap-2 px-5 font-display text-lg font-extrabold uppercase transition-colors ${
-          show.status === "few-left"
-            ? "bg-ember text-pine-deep hover:bg-bone"
-            : "border-2 border-bone hover:bg-bone hover:text-pine-deep"
+        className={`btn-sweep inline-flex min-h-11 items-center gap-2 px-5 font-display text-lg font-extrabold uppercase transition-colors duration-300 ${
+          show.status === "few-left" ? "bg-ember text-pine-deep" : "border-2 border-bone hover:text-pine-deep"
         }`}
       >
         {label}
@@ -45,7 +43,7 @@ export function ShowRow({ show, past = false, detailed = false }: ShowRowProps) 
 
   return (
     <li
-      className={`grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-5 gap-y-4 border-b border-line py-6 sm:grid-cols-[6rem_minmax(0,1fr)_auto] sm:items-center sm:gap-x-8 ${past ? "opacity-60" : ""}`}
+      className={`group/row relative isolate grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-5 gap-y-4 border-b border-line py-6 before:absolute before:inset-y-0 before:-right-4 before:-left-4 before:-z-10 before:origin-left before:scale-x-0 before:bg-bone/4 before:transition-transform before:duration-700 before:ease-(--ease-out-expo) hover:before:scale-x-100 sm:grid-cols-[6rem_minmax(0,1fr)_auto] sm:items-center sm:gap-x-8 ${past ? "[&>*]:opacity-60" : ""}`}
     >
       <time dateTime={show.date} className="flex flex-col font-display leading-none uppercase">
         <span className="text-sm font-bold tracking-wide text-ember">
@@ -56,7 +54,9 @@ export function ShowRow({ show, past = false, detailed = false }: ShowRowProps) 
       </time>
 
       <div className="min-w-0">
-        <h3 className="text-4xl sm:text-5xl">{show.city}</h3>
+        <h3 className="text-4xl transition-transform duration-500 ease-(--ease-out-expo) group-hover/row:translate-x-2 sm:text-5xl">
+          {show.city}
+        </h3>
         <p className="mt-1 text-lg font-medium">
           {show.venue} <span className="text-bone-dim">· {show.type}</span>
         </p>

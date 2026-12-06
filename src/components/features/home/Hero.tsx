@@ -19,7 +19,7 @@ async function NextShowChip() {
       href="/shows"
       className="group inline-flex items-center gap-4 border border-line bg-pine-deep/70 py-2.5 pr-4 pl-2.5 backdrop-blur transition-colors hover:border-ember"
     >
-      <span className="bg-ember px-2.5 py-1 text-center font-display leading-none font-black text-pine-deep uppercase">
+      <span className="animate-pulse-ring bg-ember px-2.5 py-1 text-center font-display leading-none font-black text-pine-deep uppercase">
         <span className="block text-2xl">{day}</span>
         <span className="block text-xs">{month}</span>
       </span>
@@ -37,27 +37,37 @@ async function NextShowChip() {
 export function Hero() {
   return (
     <section className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden pt-32 pb-12 sm:pb-16">
-      <Image
-        src={hero}
-        alt="The Ladywood on stage under red and violet lights, in front of a crowd with hands in the air"
-        fill
-        priority
-        placeholder="blur"
-        sizes="100vw"
-        className="-z-20 object-cover object-top"
-      />
+      {/* Drifts slower than the page while scrolling; the photo settles in on load. */}
+      <div className="hero-parallax absolute inset-0 -z-20">
+        <Image
+          src={hero}
+          alt="The Ladywood on stage under red and violet lights, in front of a crowd with hands in the air"
+          fill
+          priority
+          placeholder="blur"
+          sizes="100vw"
+          className="animate-settle object-cover object-top"
+        />
+      </div>
       <div className="absolute inset-0 -z-10 bg-linear-to-t from-pine via-pine/40 to-pine/10" />
 
-      <Container>
-        <p className="mb-4 max-w-md text-lg font-medium sm:text-xl">
+      <Container className="hero-recede">
+        <p className="mb-4 max-w-md animate-fade-up text-lg font-medium anim-delay-600 sm:text-xl">
           Original indie rock and folk, played loud. Live across India and available for your stage.
         </p>
         <h1 className="text-[clamp(4.5rem,19vw,17rem)] leading-[0.8] font-black tracking-tight">
-          The <span className="text-ember">Lady</span>wood
+          <span className="block overflow-hidden py-[0.04em]">
+            <span className="block animate-rise anim-delay-150">The</span>
+          </span>{" "}
+          <span className="-mt-[0.04em] block overflow-hidden py-[0.04em]">
+            <span className="block animate-rise anim-delay-300">
+              <span className="text-ember">Lady</span>wood
+            </span>
+          </span>
         </h1>
 
         <div className="mt-8 flex flex-col gap-6 sm:mt-10 lg:flex-row lg:items-end lg:justify-between">
-          <div className="flex flex-wrap gap-3">
+          <div className="flex animate-fade-up flex-wrap gap-3 anim-delay-750">
             <ButtonLink href="/contact" icon="arrow-right">
               Book the band
             </ButtonLink>
@@ -65,9 +75,11 @@ export function Hero() {
               Listen now
             </ButtonLink>
           </div>
-          <Suspense fallback={null}>
-            <NextShowChip />
-          </Suspense>
+          <div className="animate-fade-up anim-delay-900">
+            <Suspense fallback={null}>
+              <NextShowChip />
+            </Suspense>
+          </div>
         </div>
       </Container>
     </section>

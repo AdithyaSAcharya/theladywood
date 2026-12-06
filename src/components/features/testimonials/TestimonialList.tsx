@@ -1,3 +1,4 @@
+import { revealStagger } from "@/lib/motion/reveal";
 import type { Testimonial } from "@/types/content";
 
 interface TestimonialListProps {
@@ -6,9 +7,12 @@ interface TestimonialListProps {
 
 export function TestimonialList({ testimonials }: TestimonialListProps) {
   return (
-    <ul className="grid gap-px bg-line md:grid-cols-3">
+    <ul className="grid gap-3 md:grid-cols-3" {...revealStagger()}>
       {testimonials.map((item) => (
-        <li key={item.id} className="flex flex-col bg-pine p-7 sm:p-9">
+        <li
+          key={item.id}
+          className="flex flex-col bg-pine p-7 transition-colors duration-500 hover:bg-pine-soft sm:p-9"
+        >
           <span aria-hidden="true" className="font-display text-8xl leading-[0.6] font-black text-ember">
             “
           </span>

@@ -6,6 +6,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { SITE_CONFIG, SOCIAL_LINKS, whatsappHref } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
+import { reveal, revealStagger } from "@/lib/motion/reveal";
 
 export const metadata = pageMetadata({
   title: "Contact and bookings",
@@ -32,12 +33,12 @@ export default function ContactPage() {
 
       <section aria-label="Enquiry form and contact details" className="py-16 sm:py-24">
         <Container className="grid gap-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-20">
-          <div>
+          <div {...reveal("up")}>
             <h2 className="mb-8 text-5xl sm:text-6xl">Booking enquiry</h2>
             <ContactForm whatsappHref={whatsappHref()} email={SITE_CONFIG.email} />
           </div>
 
-          <aside className="space-y-10 lg:pt-4">
+          <aside className="space-y-10 lg:pt-4" {...revealStagger()}>
             <div className="bg-pine-deep p-7">
               <h2 className="text-4xl">Faster on WhatsApp</h2>
               <p className="mt-3 text-bone/85">Quick question or a date that&apos;s close? Message us directly.</p>

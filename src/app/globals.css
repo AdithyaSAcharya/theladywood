@@ -6,6 +6,7 @@
   TYPE    Big Shoulders (poster lettering) + Instrument Sans (reading).
 */
 @import "tailwindcss";
+@import "./motion.css";
 
 @theme {
   --color-pine: #0e1f17;
@@ -89,6 +90,7 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;

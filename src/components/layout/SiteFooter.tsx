@@ -3,6 +3,7 @@ import { MAIN_NAV, SITE_CONFIG, SOCIAL_LINKS, whatsappHref } from "@/config/site
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
 import { SocialLinks } from "@/components/ui/SocialLinks";
+import { reveal } from "@/lib/motion/reveal";
 
 export function SiteFooter() {
   return (
@@ -10,9 +11,11 @@ export function SiteFooter() {
       <Container>
         <p
           aria-hidden="true"
-          className="font-display text-[clamp(4rem,17vw,15rem)] leading-[0.8] font-black text-bone/10 uppercase select-none"
+          className="overflow-hidden font-display text-[clamp(4rem,17vw,15rem)] leading-[0.8] font-black text-bone/10 uppercase select-none"
         >
-          Ladywood
+          <span className="block" {...reveal("rise")}>
+            Ladywood
+          </span>
         </p>
 
         <div className="mt-10 grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">

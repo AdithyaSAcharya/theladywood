@@ -1,11 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { MEMBERS, getMember } from "@/content/members";
+import { reveal } from "@/lib/motion/reveal";
 import { personJsonLd } from "@/lib/structured-data";
 
 interface MemberProfileProps {
@@ -24,24 +26,28 @@ export async function MemberProfile({ params }: MemberProfileProps) {
     <>
       <Container className="grid gap-12 pb-20 sm:pb-28 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <div className="relative aspect-4/5 overflow-hidden">
-            <Image
-              src={member.image}
-              alt={member.imageAlt}
-              fill
-              priority
-              placeholder="blur"
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              className="object-cover"
-            />
-          </div>
+          <ViewTransition name={`member-photo-${member.slug}`} share="morph" default="none">
+            <div className="relative aspect-4/5 overflow-hidden">
+              <Image
+                src={member.image}
+                alt={member.imageAlt}
+                fill
+                priority
+                placeholder="blur"
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+          </ViewTransition>
         </div>
 
         <div>
-          <p className="font-semibold text-ember">{member.role}</p>
-          <h1 className="mt-2 text-[clamp(3.5rem,9vw,7.5rem)]">{member.name}</h1>
+          <p className="animate-fade-in font-semibold text-ember anim-delay-100">{member.role}</p>
+          <h1 className="mt-2 overflow-hidden pb-[0.04em] text-[clamp(3.5rem,9vw,7.5rem)]">
+            <span className="block animate-rise anim-delay-150">{member.name}</span>
+          </h1>
 
-          <ul className="mt-6 flex flex-wrap gap-2" aria-label="Instruments">
+          <ul className="mt-6 flex animate-fade-up flex-wrap gap-2 anim-delay-300" aria-label="Instruments">
             {member.instruments.map((instrument) => (
               <li
                 key={instrument}
@@ -52,13 +58,13 @@ export async function MemberProfile({ params }: MemberProfileProps) {
             ))}
           </ul>
 
-          <div className="mt-8 space-y-5 text-lg leading-relaxed text-bone/90">
+          <div className="mt-8 animate-fade-up space-y-5 text-lg leading-relaxed text-bone/90 anim-delay-400">
             {member.bio.map((paragraph) => (
               <p key={paragraph.slice(0, 24)}>{paragraph}</p>
             ))}
           </div>
 
-          <dl className="mt-10 grid gap-px bg-line sm:grid-cols-3">
+          <dl className="mt-10 grid gap-px bg-line sm:grid-cols-3" {...reveal("up")}>
             <div className="bg-pine py-4 pr-4">
               <dt className="text-sm text-bone-dim">Hometown</dt>
               <dd className="mt-1 text-lg font-semibold">{member.hometown}</dd>
@@ -74,7 +80,7 @@ export async function MemberProfile({ params }: MemberProfileProps) {
           </dl>
 
           {member.socials.length > 0 && (
-            <div className="mt-10">
+            <div className="mt-10" {...reveal("up", 100)}>
               <h2 className="mb-4 font-sans text-base font-semibold tracking-normal normal-case">
                 Follow {member.name.split(" ")[0]}
               </h2>

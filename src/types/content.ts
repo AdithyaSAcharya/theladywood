@@ -108,4 +108,6 @@ export interface Milestone {
 export interface Stat {
   value: string;
   label: string;
+  /** Count up from zero when it scrolls into view. Leave off for years. */
+  countUp?: boolean;
 }

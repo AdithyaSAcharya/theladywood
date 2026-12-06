@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { Lightbox } from "@/components/features/gallery/Lightbox";
+import { reveal } from "@/lib/motion/reveal";
 import type { GalleryCategory, GalleryImage } from "@/types/content";
 
 type Filter = GalleryCategory | "all";
@@ -44,7 +45,7 @@ export function GalleryGrid({ images, categories }: GalleryGridProps) {
 
       <ul className="columns-1 gap-4 sm:columns-2 lg:columns-3">
         {visible.map((image, index) => (
-          <li key={image.id} className="mb-4 break-inside-avoid">
+          <li key={image.id} className="mb-4 break-inside-avoid" {...reveal("up", (index % 3) * 80)}>
             <button
               type="button"
               onClick={() => setOpenIndex(index)}
@@ -56,7 +57,7 @@ export function GalleryGrid({ images, categories }: GalleryGridProps) {
                 alt={image.alt}
                 placeholder="blur"
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]"
+                className="h-auto w-full transition-transform duration-[1.2s] ease-(--ease-out-expo) group-hover:scale-[1.04]"
               />
               <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-pine-deep/90 to-transparent px-4 pt-10 pb-3 text-sm font-medium opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                 {image.caption}

@@ -6,9 +6,9 @@ export const BAND_INTRO =
   "The Ladywood is a four-piece from Bengaluru that writes big-hearted indie rock with folk roots — songs built for late nights, open fields and rooms full of people singing back.";
 
 export const BAND_STATS: Stat[] = [
-  { value: "180+", label: "Shows played" },
-  { value: "24", label: "Cities" },
-  { value: "3", label: "Releases" },
+  { value: "180+", label: "Shows played", countUp: true },
+  { value: "24", label: "Cities", countUp: true },
+  { value: "3", label: "Releases", countUp: true },
   { value: "2019", label: "Formed" },
 ];
 
