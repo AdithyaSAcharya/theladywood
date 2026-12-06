@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import hero from "@/assets/images/hero.jpg";
+import { SITE_CONFIG } from "@/config/site";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { Container } from "@/components/ui/Container";
@@ -53,8 +54,8 @@ export function Hero() {
       <div className="absolute inset-0 -z-10 bg-linear-to-t from-pine via-pine/40 to-pine/10" />
 
       <Container className="hero-recede">
-        <p className="mb-4 max-w-md animate-fade-up text-lg font-medium anim-delay-600 sm:text-xl">
-          Original indie rock and folk, played loud. Live across India and available for your stage.
+        <p className="mb-4 max-w-lg animate-fade-up text-lg font-medium text-balance anim-delay-600 sm:text-xl">
+          {SITE_CONFIG.tagline}
         </p>
         <h1 className="text-[clamp(4.5rem,19vw,17rem)] leading-[0.8] font-black tracking-tight">
           <span className="block overflow-hidden py-[0.04em]">

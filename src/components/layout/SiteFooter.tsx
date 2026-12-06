@@ -3,6 +3,7 @@ import { MAIN_NAV, PHONE_HREF, SITE_CONFIG, SOCIAL_LINKS, whatsappHref } from "@
 import { Container } from "@/components/ui/Container";
 import { BackToTop } from "@/components/ui/BackToTop";
 import { Icon } from "@/components/ui/Icon";
+import { LogoMark } from "@/components/ui/LogoMark";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { reveal } from "@/lib/motion/reveal";
 
@@ -22,9 +23,9 @@ export function SiteFooter() {
 
         <div className="mt-10 grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
+            <LogoMark className="mb-5 h-14 w-auto text-ember" />
             <p className="max-w-sm text-bone/80">
-              Original indie rock and folk from {SITE_CONFIG.homeCity}. Available for festivals, venues, weddings and
-              private events.
+              {SITE_CONFIG.tagline} Available for festivals, venues, weddings and private events.
             </p>
             <div className="mt-6">
               <SocialLinks links={SOCIAL_LINKS} owner={SITE_CONFIG.name} size="sm" />

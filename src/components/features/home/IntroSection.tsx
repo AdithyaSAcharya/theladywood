@@ -27,7 +27,7 @@ export function IntroSection() {
           </p>
           <h2 id="intro-title" className="overflow-hidden pb-1 text-6xl sm:text-7xl">
             <span className="block" {...reveal("rise", 80)}>
-              Four friends, one loud room
+              Classical soul, rock energy
             </span>
           </h2>
           <p className="mt-6 text-xl leading-relaxed text-bone/90" {...reveal("up", 150)}>

@@ -34,7 +34,8 @@ export const metadata: Metadata = {
   keywords: [
     "The Ladywood",
     "live band",
-    "indie rock band",
+    "all-female band",
+    "Indian classical rock fusion",
     "band for wedding",
     "band for events",
     SITE_CONFIG.homeCity,

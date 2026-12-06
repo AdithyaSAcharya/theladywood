@@ -2,14 +2,18 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { SITE_CONFIG } from "@/config/site";
+import { LOGO_PATH, LOGO_VIEWBOX } from "@/components/ui/LogoMark";
 
-export const alt = `${SITE_CONFIG.name} — live band and original music`;
+export const alt = `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 // Read once at module scope: the asset is the same for every request.
 const heroData = await readFile(join(process.cwd(), "src/assets/images/hero.jpg"), "base64");
 const heroSrc = `data:image/jpeg;base64,${heroData}`;
+const logoSrc = `data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${LOGO_VIEWBOX}"><path fill="#efe9dc" fill-rule="evenodd" d="${LOGO_PATH}"/></svg>`,
+)}`;
 
 /** Social share card used by every page unless a page sets its own. */
 export default function OpenGraphImage() {
@@ -33,6 +37,7 @@ export default function OpenGraphImage() {
           backgroundImage: "linear-gradient(to top, rgba(14,31,23,0.95), rgba(14,31,23,0.1))",
         }}
       >
+        <img src={logoSrc} alt="" width={139} height={120} style={{ marginBottom: 28 }} />
         <div
           style={{
             display: "flex",
@@ -46,7 +51,7 @@ export default function OpenGraphImage() {
           THE <span style={{ color: "#ff5b3a", marginLeft: 28 }}>LADYWOOD</span>
         </div>
         <div style={{ display: "flex", marginTop: 20, fontSize: 34, color: "#efe9dc" }}>
-          Live band · Original music · Bookings open
+          All-female · Indian Classical soul · Contemporary Rock energy
         </div>
       </div>
     </div>,

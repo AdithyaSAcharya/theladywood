@@ -6,9 +6,13 @@ import type { NavItem, SocialLink } from "@/types/content";
  */
 export const SITE_CONFIG = {
   name: "The Ladywood",
-  title: "The Ladywood · Live band and original music",
+  title: "The Ladywood · Indian Classical meets Contemporary Rock",
+  /** The band's own line. */
+  tagline:
+    "An all-female powerhouse delivering a seamless blend of Indian Classical soul and Contemporary Rock energy.",
   description:
-    "The Ladywood is a live band playing original indie rock and folk-tinged anthems. See upcoming shows, listen to our music, meet the band and book us for your festival, venue, wedding or private event.",
+    "The Ladywood is an all-female powerhouse delivering a seamless blend of Indian Classical soul and Contemporary Rock energy. See upcoming shows, listen to our music, meet the band and book us for your festival, venue, wedding or private event.",
+  instagramHandle: "the_ladywood",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://theladywood.com",
   locale: "en_IN",
   /** Show dates are stored and displayed in this time zone. */
@@ -33,12 +37,9 @@ export const MAIN_NAV: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
+// Only confirmed accounts: add YouTube, Spotify and the rest once they are known.
 export const SOCIAL_LINKS: SocialLink[] = [
-  { platform: "instagram", label: "Instagram", href: "https://www.instagram.com/theladywood" },
-  { platform: "facebook", label: "Facebook", href: "https://www.facebook.com/theladywood" },
-  { platform: "youtube", label: "YouTube", href: "https://www.youtube.com/@theladywood" },
-  { platform: "spotify", label: "Spotify", href: "https://open.spotify.com/artist/REPLACE_ME" },
-  { platform: "soundcloud", label: "SoundCloud", href: "https://soundcloud.com/theladywood" },
+  { platform: "instagram", label: "Instagram", href: "https://www.instagram.com/the_ladywood/" },
 ];
 
 const CONTACT_DIGITS = SITE_CONFIG.contactNumber.replace(/\D/g, "");

@@ -23,7 +23,7 @@ import { reveal, revealStagger } from "@/lib/motion/reveal";
 export const metadata = pageMetadata({
   title: "About the band",
   description:
-    "The story of The Ladywood: how four friends from Bengaluru built one of the country's hardest-working live bands — our sound, our journey, our achievements and what we stand for.",
+    "The story of The Ladywood, an all-female band blending Indian Classical soul and Contemporary Rock energy: our sound, our journey, our achievements and what we stand for.",
   path: "/about",
 });
 

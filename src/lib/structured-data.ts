@@ -12,7 +12,7 @@ export function musicGroupJsonLd(members: Member[]): JsonLd {
     url: SITE_CONFIG.url,
     description: SITE_CONFIG.description,
     email: SITE_CONFIG.email,
-    genre: ["Indie rock", "Folk rock"],
+    genre: ["Indian classical fusion", "Contemporary rock"],
     foundingLocation: { "@type": "Place", name: SITE_CONFIG.homeCity },
     sameAs: SOCIAL_LINKS.map((link) => link.href),
     member: members.map((member) => ({

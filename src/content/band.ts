@@ -3,7 +3,7 @@ import type { Milestone, Stat } from "@/types/content";
 // Sample content: replace with the band's real story before launch.
 
 export const BAND_INTRO =
-  "The Ladywood is a four-piece from Bengaluru that writes big-hearted indie rock with folk roots — songs built for late nights, open fields and rooms full of people singing back.";
+  "The Ladywood is an all-female band that puts the soul of Indian Classical music and the energy of Contemporary Rock on one stage — and lets neither hold back.";
 
 export const BAND_STATS: Stat[] = [
   { value: "180+", label: "Shows played", countUp: true },
@@ -13,21 +13,21 @@ export const BAND_STATS: Stat[] = [
 ];
 
 export const BAND_STORY: string[] = [
-  "The Ladywood started in a rented practice room above a bakery, with two acoustic guitars, a borrowed kick drum and a notebook of half-finished songs. Aria and Kabir had been playing covers in cafés for years; what they wanted was a band that sounded like the music they grew up on — warm, loud and honest.",
-  "Tara joined on bass after a jam that ran three hours past closing time, and Nikhil completed the line-up the following spring. By the end of 2019 the four of them had a forty-minute set, a name borrowed from the woods behind Aria's grandmother's house, and a first sold-out night at a 200-capacity club.",
+  "The Ladywood began with one idea: that the depth of Indian Classical music and the drive of Contemporary Rock belong on the same stage. Four women, each with her own training and her own record collection, set out to build a band where neither tradition has to give way.",
+  "In the rehearsal room that became the sound: classical melody and phrasing carried by a full rock band, arrangements where a raga can open into a riff and a rhythm cycle can lock into a backbeat.",
   "Since then the band has played festivals, city venues, college fests, weddings and corporate stages across the country, released three records and built a reputation as one of the most dependable live acts on the circuit: a band that reads the room, plays every show like it's the big one, and finishes on time.",
 ];
 
 export const BAND_SOUND = {
-  genres: ["Indie rock", "Folk rock", "Alt-pop", "Acoustic sets"],
-  text: "Layered guitars, a rhythm section that leans into the groove, and three-part harmonies on every chorus. On our own nights we play our originals at full volume; for private events we also bring a curated set of rock, pop and Bollywood reworks, arranged in our sound and paced to the evening.",
+  genres: ["Indian Classical", "Contemporary Rock", "Fusion", "Live sets"],
+  text: "Indian Classical soul, Contemporary Rock energy: melodies rooted in raga and classical phrasing, carried by driving guitars and drums. On our own nights we play our originals at full volume; for private events we also bring a curated set, arranged in our sound and paced to the evening.",
 };
 
 export const BAND_VISION =
   "We want every show to feel like the best night of somebody's year. That means writing songs worth remembering, treating every stage — a festival main stage or a garden wedding — with the same care, and building a community of people who come back, bring friends and sing louder each time.";
 
 export const BAND_MILESTONES: Milestone[] = [
-  { year: "2019", title: "First rehearsal", text: "Four friends, one small room, and the first version of “Ember”." },
+  { year: "2019", title: "First rehearsal", text: "Four musicians, one small room, and the first version of “Ember”." },
   {
     year: "2020",
     title: "Debut single",
