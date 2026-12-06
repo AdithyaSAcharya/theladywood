@@ -5,11 +5,15 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { buttonClass } from "@/components/ui/ButtonLink";
+import { Magnetic } from "@/components/ui/Magnetic";
 import type { NavItem } from "@/types/content";
 
 interface MainNavProps {
   items: NavItem[];
 }
+
+const BAR =
+  "absolute left-0 h-0.5 w-full bg-current transition-[translate,rotate,scale,opacity] duration-500 ease-(--ease-out-expo)";
 
 function isActive(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -58,9 +62,11 @@ export function MainNav({ items }: MainNavProps) {
             );
           })}
         </ul>
-        <Link href="/contact" className={`${buttonClass("primary")} min-h-11! px-5!`}>
-          Book the band
-        </Link>
+        <Magnetic>
+          <Link href="/contact" className={`${buttonClass("primary")} min-h-11! px-5!`}>
+            Book the band
+          </Link>
+        </Magnetic>
       </nav>
 
       <button
@@ -71,7 +77,12 @@ export function MainNav({ items }: MainNavProps) {
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpen((value) => !value)}
       >
-        <Icon name={open ? "close" : "menu"} size={28} />
+        {/* Three bars that fold into a cross. */}
+        <span aria-hidden="true" className="relative block h-4 w-7">
+          <span className={`${BAR} top-0 ${open ? "translate-y-[7px] rotate-45" : ""}`} />
+          <span className={`${BAR} top-[7px] ${open ? "scale-x-0 opacity-0" : ""}`} />
+          <span className={`${BAR} top-[14px] ${open ? "-translate-y-[7px] -rotate-45" : ""}`} />
+        </span>
       </button>
 
       {open && (

@@ -16,13 +16,12 @@ export const SITE_CONFIG = {
   homeCity: "Bengaluru",
   country: "IN",
   email: "bookings@theladywood.com",
-  phoneDisplay: "+91 98765 43210",
-  phoneHref: "tel:+919876543210",
-  /** International format, digits only, no "+" — used for wa.me links. */
-  whatsappNumber: "919876543210",
+  /**
+   * The band's number with country code, e.g. "+91 98123 45678", used for the
+   * phone link and every WhatsApp button. While it is empty, both stay hidden.
+   */
+  contactNumber: process.env.NEXT_PUBLIC_CONTACT_NUMBER?.trim() ?? "",
   whatsappMessage: "Hi The Ladywood! I'd like to ask about booking the band.",
-  /** Shows a notice that names, dates and quotes are sample content. Turn off before launch. */
-  isSampleContent: true,
 } as const;
 
 export const MAIN_NAV: NavItem[] = [
@@ -42,8 +41,14 @@ export const SOCIAL_LINKS: SocialLink[] = [
   { platform: "soundcloud", label: "SoundCloud", href: "https://soundcloud.com/theladywood" },
 ];
 
-export function whatsappHref(message: string = SITE_CONFIG.whatsappMessage): string {
-  return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+const CONTACT_DIGITS = SITE_CONFIG.contactNumber.replace(/\D/g, "");
+
+/** `tel:` link for the contact number, or null when none is set. */
+export const PHONE_HREF: string | null = CONTACT_DIGITS ? `tel:+${CONTACT_DIGITS}` : null;
+
+/** WhatsApp chat link with a prefilled message, or null when no number is set. */
+export function whatsappHref(message: string = SITE_CONFIG.whatsappMessage): string | null {
+  return CONTACT_DIGITS ? `https://wa.me/${CONTACT_DIGITS}?text=${encodeURIComponent(message)}` : null;
 }
 
 export function absoluteUrl(path = "/"): string {

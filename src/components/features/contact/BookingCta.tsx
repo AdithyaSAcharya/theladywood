@@ -13,6 +13,7 @@ export function BookingCta({
   title = "Book The Ladywood",
   text = "Festivals, venues, weddings, corporate nights and private parties. Tell us about your event and we'll send availability and a quote.",
 }: BookingCtaProps) {
+  const whatsapp = whatsappHref();
   return (
     <section aria-labelledby="booking-cta" className="bg-ember text-pine-deep">
       <Container className="grid gap-8 py-16 sm:py-24 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end">
@@ -34,14 +35,16 @@ export function BookingCta({
           >
             Send an enquiry
           </ButtonLink>
-          <ButtonLink
-            href={whatsappHref()}
-            variant="outline"
-            icon="whatsapp"
-            className="border-pine-deep! text-pine-deep! [--sweep:var(--color-pine-deep)] hover:text-bone!"
-          >
-            WhatsApp
-          </ButtonLink>
+          {whatsapp && (
+            <ButtonLink
+              href={whatsapp}
+              variant="outline"
+              icon="whatsapp"
+              className="border-pine-deep! text-pine-deep! [--sweep:var(--color-pine-deep)] hover:text-bone!"
+            >
+              WhatsApp
+            </ButtonLink>
+          )}
         </div>
       </Container>
     </section>

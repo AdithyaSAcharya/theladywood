@@ -1,11 +1,13 @@
 import Link from "next/link";
-import { MAIN_NAV, SITE_CONFIG, SOCIAL_LINKS, whatsappHref } from "@/config/site";
+import { MAIN_NAV, PHONE_HREF, SITE_CONFIG, SOCIAL_LINKS, whatsappHref } from "@/config/site";
 import { Container } from "@/components/ui/Container";
+import { BackToTop } from "@/components/ui/BackToTop";
 import { Icon } from "@/components/ui/Icon";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { reveal } from "@/lib/motion/reveal";
 
 export function SiteFooter() {
+  const whatsapp = whatsappHref();
   return (
     <footer className="border-t border-line bg-pine-deep pt-16 pb-28 sm:pb-16">
       <Container>
@@ -54,32 +56,39 @@ export function SiteFooter() {
                   {SITE_CONFIG.email}
                 </a>
               </li>
-              <li>
-                <a href={SITE_CONFIG.phoneHref} className="inline-flex items-center gap-2 hover:text-ember">
-                  <Icon name="phone" size={18} />
-                  {SITE_CONFIG.phoneDisplay}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={whatsappHref()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 hover:text-ember"
-                >
-                  <Icon name="whatsapp" size={18} />
-                  WhatsApp
-                </a>
-              </li>
+              {PHONE_HREF && (
+                <li>
+                  <a href={PHONE_HREF} className="inline-flex items-center gap-2 hover:text-ember">
+                    <Icon name="phone" size={18} />
+                    {SITE_CONFIG.contactNumber}
+                  </a>
+                </li>
+              )}
+              {whatsapp && (
+                <li>
+                  <a
+                    href={whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 hover:text-ember"
+                  >
+                    <Icon name="whatsapp" size={18} />
+                    WhatsApp
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
         </div>
 
         <div className="mt-14 flex flex-wrap justify-between gap-4 border-t border-line pt-6 text-sm text-bone-dim">
           <p>© {SITE_CONFIG.name}. All rights reserved.</p>
-          <Link href="/contact" className="hover:text-ember">
-            Press and booking enquiries
-          </Link>
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+            <Link href="/contact" className="hover:text-ember">
+              Press and booking enquiries
+            </Link>
+            <BackToTop />
+          </div>
         </div>
       </Container>
     </footer>

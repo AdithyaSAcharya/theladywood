@@ -19,7 +19,7 @@ export function SocialLinks({ links, owner, size = "md" }: SocialLinksProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${owner} on ${link.label}`}
-            className={`${box} grid place-items-center border border-line text-bone transition-colors hover:border-ember hover:bg-ember hover:text-pine-deep`}
+            className={`${box} grid place-items-center border border-line text-bone transition-[color,background-color,border-color,translate,scale] duration-300 ease-(--ease-out-expo) hover:-translate-y-1 hover:border-ember hover:bg-ember hover:text-pine-deep active:scale-95`}
           >
             <Icon name={link.platform} size={size === "sm" ? 18 : 20} />
           </a>

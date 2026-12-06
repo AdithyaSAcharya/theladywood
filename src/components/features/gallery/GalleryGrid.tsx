@@ -33,7 +33,7 @@ export function GalleryGrid({ images, categories }: GalleryGridProps) {
               type="button"
               aria-pressed={active}
               onClick={() => setFilter(option.value)}
-              className={`min-h-11 border-2 px-5 font-display text-lg font-extrabold uppercase transition-colors ${
+              className={`min-h-11 border-2 px-5 font-display text-lg font-extrabold uppercase transition-[color,background-color,border-color,scale] active:scale-95 ${
                 active ? "border-ember bg-ember text-pine-deep" : "border-line hover:border-bone"
               }`}
             >
@@ -59,7 +59,7 @@ export function GalleryGrid({ images, categories }: GalleryGridProps) {
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                 className="h-auto w-full transition-transform duration-[1.2s] ease-(--ease-out-expo) group-hover:scale-[1.04]"
               />
-              <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-pine-deep/90 to-transparent px-4 pt-10 pb-3 text-sm font-medium opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+              <span className="absolute inset-x-0 bottom-0 translate-y-3 bg-linear-to-t from-pine-deep/90 to-transparent px-4 pt-10 pb-3 text-sm font-medium opacity-0 transition-[opacity,translate] duration-500 ease-(--ease-out-expo) group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
                 {image.caption}
               </span>
             </button>

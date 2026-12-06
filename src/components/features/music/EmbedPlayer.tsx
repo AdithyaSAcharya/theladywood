@@ -15,6 +15,8 @@ interface EmbedPlayerProps {
   shape?: "video" | "square";
 }
 
+const EQ_DELAYS = [0, 260, 130, 390];
+
 /**
  * Shows a poster until the visitor presses play, then loads the provider's
  * player. Third-party scripts and cookies stay off the page until asked for,
@@ -59,7 +61,19 @@ export function EmbedPlayer({ source, title, poster, posterAlt, shape = "video" 
           aria-label={`Play ${title} on ${provider}`}
         >
           <span className="inline-flex items-center gap-3 bg-ember py-3 pr-5 pl-4 font-display text-lg font-extrabold text-pine-deep uppercase transition-colors group-hover:animate-pulse-ring group-hover:bg-bone">
-            <Icon name="play" size={22} />
+            {/* The play arrow turns into a dancing equaliser on hover. */}
+            <span aria-hidden="true" className="relative grid size-[22px] place-items-center">
+              <Icon name="play" size={22} className="transition-opacity group-hover:opacity-0" />
+              <span className="absolute inset-0 flex items-end justify-center gap-[3px] py-1 opacity-0 transition-opacity group-hover:opacity-100">
+                {EQ_DELAYS.map((delay) => (
+                  <span
+                    key={delay}
+                    className="h-full w-[3px] origin-bottom bg-current group-hover:animate-eq"
+                    style={{ animationDelay: `${delay}ms` }}
+                  />
+                ))}
+              </span>
+            </span>
             Play on {provider}
           </span>
         </button>

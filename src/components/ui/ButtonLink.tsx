@@ -14,7 +14,7 @@ const VARIANT_CLASS: Record<Variant, string> = {
 };
 
 export const buttonClass = (variant: Variant = "primary") =>
-  `inline-flex min-h-12 items-center justify-center gap-2.5 px-6 font-display text-lg font-extrabold uppercase tracking-wide transition-colors duration-300 ${VARIANT_CLASS[variant]}`;
+  `inline-flex min-h-12 items-center justify-center gap-2.5 px-6 font-display text-lg font-extrabold uppercase tracking-wide transition-[color,background-color,border-color,scale] duration-300 active:scale-[0.97] ${VARIANT_CLASS[variant]}`;
 
 interface ButtonLinkProps {
   href: string;

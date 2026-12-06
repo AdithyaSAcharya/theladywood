@@ -10,7 +10,7 @@ const MIN_DELTA_PX = 6;
  * Fixed header that is transparent at the top of the page, turns solid once
  * the page scrolls, hides while scrolling down and returns on the way up.
  */
-export function HeaderShell({ notice, children }: { notice: ReactNode; children: ReactNode }) {
+export function HeaderShell({ children }: { children: ReactNode }) {
   const [solid, setSolid] = useState(false);
   const [hidden, setHidden] = useState(false);
 
@@ -45,7 +45,6 @@ export function HeaderShell({ notice, children }: { notice: ReactNode; children:
         hidden ? "-translate-y-full" : "translate-y-0"
       }`}
     >
-      {notice}
       <div
         className={`relative border-b transition-[background-color,border-color,backdrop-filter] duration-500 has-[#mobile-menu]:border-line has-[#mobile-menu]:bg-pine-deep ${
           solid ? "border-line bg-pine/85 backdrop-blur-md" : "border-transparent bg-transparent"

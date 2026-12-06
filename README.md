@@ -1,6 +1,6 @@
 # The Ladywood — official website
 
-The band's website: homepage, band story, member profiles, shows, music and videos, photo gallery, testimonials, and a booking form that emails the band. There is also a WhatsApp button on every page.
+The band's website: homepage, band story, member profiles, shows, music and videos, photo gallery, testimonials, and a booking form that emails the band. There is also a WhatsApp button on every page once the band's number is set.
 
 Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript (strict) and Tailwind CSS 4.
 
@@ -42,7 +42,7 @@ All words, dates and pictures live in a few files, so updating the site never me
 
 | What                                                  | Where                         |
 | ----------------------------------------------------- | ----------------------------- |
-| Band name, email, phone, WhatsApp, socials, time zone | `src/config/site.ts`          |
+| Band name, email, socials, time zone                  | `src/config/site.ts`          |
 | Intro, story, stats, milestones, achievements, vision | `src/content/band.ts`         |
 | Members                                               | `src/content/members.ts`      |
 | Shows                                                 | `src/content/shows.ts`        |
@@ -66,17 +66,18 @@ Set in your hosting environment:
 - `CONTACT_FROM_EMAIL` — a sender on a domain verified in Resend, e.g. `The Ladywood <website@theladywood.com>`
 - `CONTACT_TO_EMAIL` — where enquiries go (comma-separate several)
 - `NEXT_PUBLIC_SITE_URL` — the live URL, used for canonical links and the sitemap
+- `NEXT_PUBLIC_CONTACT_NUMBER` — the band's number with country code; shows the phone link and WhatsApp buttons
 
-Without the Resend settings, development logs enquiries to the terminal, and production shows the visitor a message with the email address and WhatsApp link instead.
+Without the Resend settings, development logs enquiries to the terminal, and production shows the visitor a message with the email address (and the WhatsApp link, if a number is set) instead.
 
 ## Before launch
 
-- [ ] Replace every placeholder in `src/config/site.ts`: email, phone, WhatsApp number, social links, site URL
+- [ ] Replace every placeholder in `src/config/site.ts`: email, social links, site URL
+- [ ] Set `NEXT_PUBLIC_CONTACT_NUMBER` (e.g. `+91 98123 45678`): the phone link and every WhatsApp button stay hidden until it is set
 - [ ] Replace the sample band story, members, shows and releases in `src/content/`
 - [ ] Replace the placeholder artwork in `src/assets/images/` with real photography
 - [ ] Replace the sample testimonials with real quotes, used with permission
 - [ ] Add the Spotify, YouTube and SoundCloud IDs in `src/content/music.ts`
-- [ ] Set `isSampleContent: false` in `src/config/site.ts` to remove the preview notice
 - [ ] Set the environment variables above and send a test enquiry
 - [ ] Submit `https://<your-domain>/sitemap.xml` in Google Search Console
 

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import hero from "@/assets/images/hero.jpg";
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import { Magnetic } from "@/components/ui/Magnetic";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
 import { dateParts } from "@/lib/dates";
@@ -68,12 +69,16 @@ export function Hero() {
 
         <div className="mt-8 flex flex-col gap-6 sm:mt-10 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex animate-fade-up flex-wrap gap-3 anim-delay-750">
-            <ButtonLink href="/contact" icon="arrow-right">
-              Book the band
-            </ButtonLink>
-            <ButtonLink href="/music" variant="outline" icon="play">
-              Listen now
-            </ButtonLink>
+            <Magnetic>
+              <ButtonLink href="/contact" icon="arrow-right">
+                Book the band
+              </ButtonLink>
+            </Magnetic>
+            <Magnetic>
+              <ButtonLink href="/music" variant="outline" icon="play">
+                Listen now
+              </ButtonLink>
+            </Magnetic>
           </div>
           <div className="animate-fade-up anim-delay-900">
             <Suspense fallback={null}>

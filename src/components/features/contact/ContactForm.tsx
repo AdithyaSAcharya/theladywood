@@ -10,7 +10,8 @@ import { parseContactEnquiry, type ContactErrors } from "@/lib/contact";
 type Status = "idle" | "sending" | "sent" | "failed";
 
 interface ContactFormProps {
-  whatsappHref: string;
+  /** Null when no contact number is set; WhatsApp options are left out. */
+  whatsappHref: string | null;
   email: string;
 }
 
@@ -64,16 +65,30 @@ export function ContactForm({ whatsappHref, email }: ContactFormProps) {
 
   if (status === "sent") {
     return (
-      <div role="status" className="border-2 border-ember p-8 sm:p-10">
+      <div role="status" className="animate-fade-up border-2 border-ember p-8 sm:p-10">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          className="mb-6 size-14 rounded-full bg-ember p-3 text-pine-deep"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2.5}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="m5 12.5 4.5 4.5L19 7.5" pathLength={1} strokeDasharray={1} className="animate-draw" />
+        </svg>
         <h2 className="text-5xl">Thank you — we&apos;ve got it</h2>
         <p className="mt-4 max-w-lg text-lg text-bone/85">
-          Your enquiry is with the band. We reply to every message, usually within two working days. If your date is
-          close, message us on WhatsApp too.
+          Your enquiry is with the band. We reply to every message, usually within two working days.
+          {whatsappHref && " If your date is close, message us on WhatsApp too."}
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={buttonClass("whatsapp")}>
-            <Icon name="whatsapp" size={22} /> WhatsApp us
-          </a>
+          {whatsappHref && (
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={buttonClass("whatsapp")}>
+              <Icon name="whatsapp" size={22} /> WhatsApp us
+            </a>
+          )}
           <button type="button" onClick={() => setStatus("idle")} className={buttonClass("outline")}>
             Send another enquiry
           </button>
@@ -224,7 +239,14 @@ export function ContactForm({ whatsappHref, email }: ContactFormProps) {
           className={`${buttonClass("primary")} disabled:cursor-wait disabled:opacity-70`}
         >
           {sending ? "Sending…" : "Send enquiry"}
-          {!sending && <Icon name="arrow-right" size={20} />}
+          {sending ? (
+            <span
+              aria-hidden="true"
+              className="size-4 animate-spin rounded-full border-2 border-current border-r-transparent"
+            />
+          ) : (
+            <Icon name="arrow-right" size={20} />
+          )}
         </button>
         <p id="form-note" className="text-sm text-bone-dim">
           We only use your details to reply to this enquiry.
@@ -236,11 +258,16 @@ export function ContactForm({ whatsappHref, email }: ContactFormProps) {
           Sorry, your enquiry didn&apos;t send. Please try again, or reach us directly at{" "}
           <a href={`mailto:${email}`} className="font-semibold underline">
             {email}
-          </a>{" "}
-          or on{" "}
-          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
-            WhatsApp
           </a>
+          {whatsappHref && (
+            <>
+              {" "}
+              or on{" "}
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
+                WhatsApp
+              </a>
+            </>
+          )}
           .
         </p>
       )}
