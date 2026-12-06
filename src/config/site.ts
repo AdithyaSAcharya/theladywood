@@ -12,6 +12,12 @@ export const SITE_CONFIG = {
     "An all-female powerhouse delivering a seamless blend of Indian Classical soul and Contemporary Rock energy.",
   description:
     "The Ladywood is an all-female powerhouse delivering a seamless blend of Indian Classical soul and Contemporary Rock energy. See upcoming shows, listen to our music, meet the band and book us for your festival, venue, wedding or private event.",
+  /** Phrases of the tagline that get their own effect on the homepage. */
+  taglineHighlights: [
+    { phrase: "all-female powerhouse", effect: "underline" },
+    { phrase: "Indian Classical soul", effect: "shimmer" },
+    { phrase: "Contemporary Rock energy", effect: "beat" },
+  ],
   instagramHandle: "the_ladywood",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://theladywood.com",
   locale: "en_IN",

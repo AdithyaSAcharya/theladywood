@@ -5,8 +5,10 @@
  * clip  — wipes up from the bottom edge (photos)
  * rise  — slides up from behind a mask; put it inside an overflow-hidden parent (titles)
  * line  — draws from left to right; give it origin-left (dividers)
+ * letter — drops in out of a blur with a slight tilt (letters of split text)
+ * zoom  — settles from a close crop; put it inside a "clip" parent (photos)
  */
-export type RevealVariant = "up" | "fade" | "scale" | "clip" | "rise" | "line";
+export type RevealVariant = "up" | "fade" | "scale" | "clip" | "rise" | "line" | "letter" | "zoom";
 
 type RevealAttributes = { "data-reveal": RevealVariant; "data-reveal-delay"?: string };
 
@@ -19,9 +21,13 @@ export function reveal(variant: RevealVariant = "up", delayMs = 0): RevealAttrib
   return delayMs > 0 ? { "data-reveal": variant, "data-reveal-delay": String(delayMs) } : { "data-reveal": variant };
 }
 
-/** Marks a list whose direct children reveal one after another. */
-export function revealStagger(variant: RevealVariant = "up"): { "data-reveal-stagger": RevealVariant } {
-  return { "data-reveal-stagger": variant };
+type StaggerAttributes = { "data-reveal-stagger": RevealVariant; "data-reveal-step"?: string };
+
+/** Marks a list whose direct children reveal one after another, stepMs apart. */
+export function revealStagger(variant: RevealVariant = "up", stepMs?: number): StaggerAttributes {
+  return stepMs
+    ? { "data-reveal-stagger": variant, "data-reveal-step": String(stepMs) }
+    : { "data-reveal-stagger": variant };
 }
 
 /**
@@ -48,7 +54,13 @@ function revealRuntime() {
     clip: [{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0 0 0 0)" }],
     rise: [{ transform: "translateY(105%)" }, { transform: "none" }],
     line: [{ transform: "scaleX(0)" }, { transform: "none" }],
+    letter: [
+      { opacity: 0, transform: "translateY(0.45em) rotate(8deg)", filter: "blur(10px)" },
+      { opacity: 1, transform: "none", filter: "blur(0)" },
+    ],
+    zoom: [{ transform: "scale(1.22)" }, { transform: "none" }],
   };
+  const DURATION: Record<string, number> = { clip: 1200, line: 1200, zoom: 1800, letter: 900 };
   const SELECTOR = "[data-reveal],[data-reveal-stagger]";
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -57,14 +69,14 @@ function revealRuntime() {
   if (!("IntersectionObserver" in window) || !("animate" in Element.prototype)) {
     const fallback = document.createElement("style");
     fallback.textContent =
-      "[data-reveal],[data-reveal-stagger]>*{opacity:1!important;clip-path:none!important;transform:none!important}";
+      "[data-reveal],[data-reveal-stagger]>*,[data-reveal-item]{opacity:1!important;clip-path:none!important;transform:none!important}";
     document.head.appendChild(fallback);
     return;
   }
 
   function play(el: Element, variant: string, delay: number) {
     el.animate(FRAMES[variant] || FRAMES.up, {
-      duration: variant === "clip" || variant === "line" ? 1200 : 950,
+      duration: DURATION[variant] || 950,
       delay: delay,
       easing: EASE,
       fill: "both",
@@ -75,9 +87,13 @@ function revealRuntime() {
     const delay = Number(el.dataset.revealDelay || 0);
     if (el.dataset.reveal !== undefined) play(el, el.dataset.reveal, delay);
     if (el.dataset.revealStagger !== undefined) {
-      const children = el.children;
+      // Items marked data-reveal-item (e.g. letters grouped into words) take the
+      // place of direct children, so the wrappers between them can stay put.
+      const items = el.querySelectorAll("[data-reveal-item]");
+      const children = items.length > 0 ? items : el.children;
+      const step = Number(el.dataset.revealStep || STAGGER_MS);
       for (let i = 0; i < children.length; i++) {
-        play(children[i], el.dataset.revealStagger, delay + i * STAGGER_MS);
+        play(children[i], el.dataset.revealStagger, delay + i * step);
       }
     }
   }
@@ -100,9 +116,10 @@ function revealRuntime() {
   function watch(el: HTMLElement) {
     if (seen.has(el)) return;
     seen.add(el);
-    // A "rise" starts pushed out of its overflow-hidden mask, so it never intersects
-    // on its own: watch the mask instead.
-    const target = el.dataset.reveal === "rise" && el.parentElement ? el.parentElement : el;
+    // A "rise" starts pushed out of its overflow-hidden mask, and a "zoom" sits inside
+    // a clipped parent, so neither intersects on its own: watch the parent instead.
+    const masked = el.dataset.reveal === "rise" || el.dataset.reveal === "zoom";
+    const target = masked && el.parentElement ? el.parentElement : el;
     const list = pending.get(target);
     if (list) list.push(el);
     else {
@@ -134,4 +151,4 @@ export const REVEAL_SCRIPT = `(${revealRuntime.toString()})();`;
 
 /** Shows everything when JavaScript is off. */
 export const REVEAL_NOSCRIPT_CSS =
-  "<style>[data-reveal],[data-reveal-stagger]>*{opacity:1!important;clip-path:none!important;transform:none!important}</style>";
+  "<style>[data-reveal],[data-reveal-stagger]>*,[data-reveal-item]{opacity:1!important;clip-path:none!important;transform:none!important}</style>";

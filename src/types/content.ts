@@ -19,6 +19,8 @@ export interface Member {
   /** What fans call them, e.g. "Priya" for "Dr. Priya Andrew". */
   shortName: string;
   role: string;
+  /** What she is called on stage, shown large in the line-up, e.g. "Flutist". */
+  roleTitle: string;
   instruments: string[];
   image: StaticImageData;
   imageAlt: string;

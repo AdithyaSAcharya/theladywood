@@ -3,6 +3,7 @@ import { FeaturedPhotos } from "@/components/features/home/FeaturedPhotos";
 import { Hero } from "@/components/features/home/Hero";
 import { IntroSection } from "@/components/features/home/IntroSection";
 import { LatestRelease } from "@/components/features/home/LatestRelease";
+import { LineUp } from "@/components/features/home/LineUp";
 import { Marquee } from "@/components/features/home/Marquee";
 import { UpcomingShows } from "@/components/features/home/UpcomingShows";
 import { TestimonialList } from "@/components/features/testimonials/TestimonialList";
@@ -26,6 +27,7 @@ export default function HomePage() {
       <Hero />
       <Marquee items={MARQUEE_ITEMS} />
       <IntroSection />
+      <LineUp />
       <UpcomingShows />
       <LatestRelease />
       <FeaturedPhotos />
