@@ -291,35 +291,6 @@
     display: inline-block;
     animation: word-in 0.9s var(--ease-out-expo) var(--d, 0ms) both;
   }
-
-  /* "all-female powerhouse": an ember underline draws in once the words land. */
-  .tagline-underline {
-    background: linear-gradient(var(--color-ember), var(--color-ember)) left bottom / 0% 2px no-repeat;
-    padding-bottom: 2px;
-    font-weight: 600;
-    animation: underline-in 0.8s var(--ease-out-expo) var(--d-end, 0ms) both;
-  }
-
-  /* "Indian Classical soul": warm gold with a light that travels through it. */
-  .tagline-shimmer .tagline-word {
-    background: linear-gradient(100deg, #f2b950 0%, #f2b950 35%, #fff4dc 50%, #f2b950 65%, #f2b950 100%) 100% 0 / 300%
-      100%;
-    background-clip: text;
-    color: transparent;
-    font-weight: 600;
-    animation:
-      word-in 0.9s var(--ease-out-expo) var(--d, 0ms) both,
-      shimmer 4.5s ease-in-out calc(var(--d, 0ms) + 900ms) infinite;
-  }
-
-  /* "Contemporary Rock energy": ember, pulsing on a kick-drum beat. */
-  .tagline-beat .tagline-word {
-    color: var(--color-ember);
-    font-weight: 600;
-    animation:
-      word-in 0.9s var(--ease-out-expo) var(--d, 0ms) both,
-      beat 1.6s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--d-end, 0ms) + 200ms) infinite;
-  }
 }
 
 @keyframes word-in {
@@ -332,30 +303,6 @@
     opacity: 1;
     filter: none;
     transform: none;
-  }
-}
-@keyframes underline-in {
-  to {
-    background-size: 100% 2px;
-  }
-}
-@keyframes shimmer {
-  from {
-    background-position: 100% 0;
-  }
-  to {
-    background-position: 0% 0;
-  }
-}
-/* A quick thump, then rest until the next bar. */
-@keyframes beat {
-  0%,
-  22%,
-  100% {
-    transform: none;
-  }
-  8% {
-    transform: scale(1.08) translateY(-0.05em);
   }
 }
 

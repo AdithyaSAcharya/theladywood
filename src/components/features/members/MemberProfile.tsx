@@ -44,6 +44,7 @@ export async function MemberProfile({ params }: MemberProfileProps) {
               />
             </div>
           </ViewTransition>
+          {member.photoCredit && <p className="mt-3 text-sm text-bone-dim">Photo: {member.photoCredit}</p>}
         </div>
 
         <div>
