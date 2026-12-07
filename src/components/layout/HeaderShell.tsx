@@ -51,10 +51,6 @@ export function HeaderShell({ children }: { children: ReactNode }) {
         }`}
       >
         {children}
-        <div
-          aria-hidden="true"
-          className="scroll-progress absolute inset-x-0 -bottom-px h-0.5 origin-left scale-x-0 bg-ember"
-        />
       </div>
     </header>
   );

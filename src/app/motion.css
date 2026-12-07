@@ -154,10 +154,6 @@
 /* ---------- Scroll-linked effects (progressive enhancement) ---------- */
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    .scroll-progress {
-      animation: grow-x linear both;
-      animation-timeline: scroll(root);
-    }
     .hero-parallax {
       animation: parallax linear both;
       animation-timeline: scroll(root);
@@ -171,14 +167,6 @@
   }
 }
 
-@keyframes grow-x {
-  from {
-    scale: 0 1;
-  }
-  to {
-    scale: 1 1;
-  }
-}
 @keyframes parallax {
   to {
     transform: translateY(22%);

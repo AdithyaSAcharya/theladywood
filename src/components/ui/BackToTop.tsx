@@ -1,19 +1,14 @@
 "use client";
 
 import { Icon } from "@/components/ui/Icon";
+import { scrollToTop } from "@/lib/scrollToTop";
 
 const ARROW = "-rotate-90 transition-[translate] duration-500 ease-(--ease-out-expo)";
 
-/** Scrolls back up and returns keyboard focus to the top of the page. */
+/** The footer's back-to-top link. */
 export function BackToTop() {
-  function handleClick() {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-    document.querySelector<HTMLElement>("header a")?.focus({ preventScroll: true });
-  }
-
   return (
-    <button type="button" onClick={handleClick} className="group inline-flex items-center gap-2 hover:text-ember">
+    <button type="button" onClick={scrollToTop} className="group inline-flex items-center gap-2 hover:text-ember">
       Back to top
       {/* One arrow leaves through the top as another arrives from below. */}
       <span className="relative grid size-8 place-items-center overflow-hidden border border-line transition-colors group-hover:border-ember">

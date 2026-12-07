@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Big_Shoulders, Instrument_Sans } from "next/font/google";
-import { SITE_CONFIG } from "@/config/site";
+import { SITE_CONFIG, whatsappHref } from "@/config/site";
 import { MEMBERS } from "@/content/members";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { REVEAL_NOSCRIPT_CSS, REVEAL_SCRIPT } from "@/lib/motion/reveal";
@@ -78,6 +79,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        <ScrollProgress raised={whatsappHref() !== null} />
         <WhatsAppButton />
         <JsonLd data={musicGroupJsonLd(MEMBERS)} />
       </body>
