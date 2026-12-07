@@ -1,37 +1,38 @@
 import Image from "next/image";
-import about from "@/assets/images/about.jpg";
+import bandPhoto from "@/assets/images/band.jpg";
 import { StatList } from "@/components/features/band/StatList";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
+import { SplitText } from "@/components/ui/SplitText";
 import { BAND_INTRO, BAND_STATS } from "@/content/band";
-import { reveal } from "@/lib/motion/reveal";
+import { reveal, revealStagger } from "@/lib/motion/reveal";
 
 export function IntroSection() {
   return (
     <section aria-labelledby="intro-title" className="py-20 sm:py-28">
       <Container className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-        <div className="group relative aspect-4/3 overflow-hidden lg:aspect-auto" {...reveal("clip")}>
-          <Image
-            src={about}
-            alt="The four members of The Ladywood photographed together in soft studio light"
-            fill
-            placeholder="blur"
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover transition-transform duration-[1.6s] ease-(--ease-out-expo) group-hover:scale-105"
-          />
+        <div className="group relative aspect-4/5 overflow-hidden lg:aspect-auto" {...reveal("clip")}>
+          <div className="absolute inset-0" {...reveal("zoom")}>
+            <Image
+              src={bandPhoto}
+              alt="The four members of The Ladywood striking playful poses together in front of a gilt-framed mirror"
+              fill
+              placeholder="blur"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover object-[50%_70%] transition-transform duration-[1.6s] ease-(--ease-out-expo) group-hover:scale-105"
+            />
+          </div>
         </div>
 
         <div>
-          <p className="mb-3 font-semibold text-ember" {...reveal("fade")}>
-            Meet the band
+          <p className="mb-3 font-semibold text-ember" {...revealStagger("letter", 35)}>
+            <SplitText by="letter" text="Meet the band" />
           </p>
-          <h2 id="intro-title" className="overflow-hidden pb-1 text-6xl sm:text-7xl">
-            <span className="block" {...reveal("rise", 80)}>
-              Classical soul, rock energy
-            </span>
+          <h2 id="intro-title" className="text-6xl sm:text-7xl" {...revealStagger("word", 110)}>
+            <SplitText mask text="Classical soul, rock energy" />
           </h2>
-          <p className="mt-6 text-xl leading-relaxed text-bone/90" {...reveal("up", 150)}>
-            {BAND_INTRO}
+          <p className="mt-6 text-xl leading-relaxed text-bone/90" {...revealStagger("blur", 22)}>
+            <SplitText text={BAND_INTRO} />
           </p>
 
           <StatList stats={BAND_STATS} className="mt-10" />

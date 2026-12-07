@@ -7,8 +7,10 @@
  * line  — draws from left to right; give it origin-left (dividers)
  * letter — drops in out of a blur with a slight tilt (letters of split text)
  * zoom  — settles from a close crop; put it inside a "clip" parent (photos)
+ * word  — rises and tilts up out of its own mask (words of a split heading)
+ * blur  — fades in out of a soft blur (words of a split paragraph)
  */
-export type RevealVariant = "up" | "fade" | "scale" | "clip" | "rise" | "line" | "letter" | "zoom";
+export type RevealVariant = "up" | "fade" | "scale" | "clip" | "rise" | "line" | "letter" | "zoom" | "word" | "blur";
 
 type RevealAttributes = { "data-reveal": RevealVariant; "data-reveal-delay"?: string };
 
@@ -59,8 +61,16 @@ function revealRuntime() {
       { opacity: 1, transform: "none", filter: "blur(0)" },
     ],
     zoom: [{ transform: "scale(1.22)" }, { transform: "none" }],
+    word: [
+      { opacity: 0, transform: "translateY(110%) rotate(6deg)" },
+      { opacity: 1, transform: "none" },
+    ],
+    blur: [
+      { opacity: 0, transform: "translateY(0.3em)", filter: "blur(6px)" },
+      { opacity: 1, transform: "none", filter: "blur(0)" },
+    ],
   };
-  const DURATION: Record<string, number> = { clip: 1200, line: 1200, zoom: 1800, letter: 900 };
+  const DURATION: Record<string, number> = { clip: 1200, line: 1200, zoom: 1800, letter: 900, word: 1100, blur: 800 };
   const SELECTOR = "[data-reveal],[data-reveal-stagger]";
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ViewTransition, type CSSProperties } from "react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
+import { SplitText } from "@/components/ui/SplitText";
 import { reveal, revealStagger } from "@/lib/motion/reveal";
 import type { Member } from "@/types/content";
 
@@ -17,21 +18,6 @@ interface MemberSpotlightProps {
  * One span per letter, so each can animate on its own. Letters are grouped
  * into unbreakable words, so a long name wraps between words, never inside one.
  */
-function Letters({ text }: { text: string }) {
-  return text.split(" ").map((word, wordIndex) => (
-    <span key={wordIndex}>
-      {wordIndex > 0 && " "}
-      <span className="inline-block whitespace-nowrap">
-        {[...word].map((char, position) => (
-          <span key={position} data-reveal-item="" className="inline-block">
-            {char}
-          </span>
-        ))}
-      </span>
-    </span>
-  ));
-}
-
 const pad = (value: number) => String(value).padStart(2, "0");
 
 /**
@@ -55,7 +41,7 @@ export function MemberSpotlight({ member, index, total }: MemberSpotlightProps) 
         style={{ "--drift": mirrored ? "-10%" : "10%" } as CSSProperties}
         {...revealStagger("letter", 55)}
       >
-        <Letters text={member.roleTitle} />
+        <SplitText by="letter" text={member.roleTitle} />
       </p>
 
       <Container className="relative mt-6 grid gap-10 lg:-mt-10 lg:grid-cols-12 lg:items-end lg:gap-16">
@@ -96,7 +82,7 @@ export function MemberSpotlight({ member, index, total }: MemberSpotlightProps) 
           <h3 id={`spotlight-${member.slug}`} className="mt-4 text-[clamp(3.5rem,8vw,7.5rem)] leading-[0.9]">
             <span className="sr-only">{member.name}</span>
             <span aria-hidden="true" className="block" {...revealStagger("letter", 45)}>
-              <Letters text={member.name} />
+              <SplitText by="letter" text={member.name} />
             </span>
           </h3>
           <span aria-hidden="true" className="mt-6 block h-0.5 w-24 origin-left bg-ember" {...reveal("line", 450)} />
