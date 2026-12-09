@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ViewTransition, type CSSProperties } from "react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
+import { CountUp } from "@/components/ui/CountUp";
 import { SplitText } from "@/components/ui/SplitText";
 import { reveal, revealStagger } from "@/lib/motion/reveal";
 import type { Member } from "@/types/content";
@@ -19,6 +20,9 @@ interface MemberSpotlightProps {
  * into unbreakable words, so a long name wraps between words, never inside one.
  */
 const pad = (value: number) => String(value).padStart(2, "0");
+
+/** "K. S. Chithra" never breaks after an initial: the spaces after initials don't wrap. */
+const keepInitialsTogether = (text: string) => text.replace(/\b([A-Z]\.) /g, "$1\u00a0");
 
 /**
  * A full-width introduction for one member: her role in giant outlined
@@ -90,6 +94,30 @@ export function MemberSpotlight({ member, index, total }: MemberSpotlightProps) 
           <p className="mt-6 max-w-xl text-xl leading-relaxed text-bone/90" {...reveal("up", 550)}>
             {member.shortBio}
           </p>
+
+          {/* The most asked-about things: her headline number and three strongest credits. */}
+          <div className="mt-8 flex max-w-2xl flex-col gap-6 sm:flex-row sm:items-start sm:gap-10">
+            {member.keyFact && (
+              <div className="shrink-0 sm:w-40" {...reveal("up", 600)}>
+                <p className="font-display text-7xl leading-none font-black text-ember">
+                  {member.keyFact.countUp ? <CountUp value={member.keyFact.value} /> : member.keyFact.value}
+                </p>
+                <p className="mt-2 text-sm leading-snug text-bone-dim">{member.keyFact.label}</p>
+              </div>
+            )}
+            <ul
+              aria-label={`${member.shortName}'s highlights`}
+              className="flex-1 border-t border-line"
+              {...revealStagger("up", 90)}
+            >
+              {member.headlines.map((headline) => (
+                <li key={headline} className="flex gap-3 border-b border-line py-3 text-lg leading-snug">
+                  <span aria-hidden="true" className="mt-[0.6em] h-0.5 w-4 shrink-0 bg-ember" />
+                  {keepInitialsTogether(headline)}
+                </li>
+              ))}
+            </ul>
+          </div>
 
           <ul className="mt-6 flex flex-wrap gap-2" aria-label="Instruments" {...revealStagger("scale", 80)}>
             {member.instruments.map((instrument) => (

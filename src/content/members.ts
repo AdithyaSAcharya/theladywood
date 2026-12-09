@@ -25,6 +25,11 @@ export const MEMBERS: Member[] = [
       "Since then she has created captivating melodies through her flute, on film soundtracks and on some of Karnataka's biggest stages.",
     ],
     keyFact: { value: "24", label: "Hours of non-stop SPB hits, a world record", countUp: true },
+    headlines: [
+      "Sang “Toofan” for KGF: Chapter 2",
+      "Played flute for Salaar, starring Prabhas",
+      "In the Golden Book of World Records",
+    ],
     highlights: [
       {
         label: "Film",
@@ -86,6 +91,11 @@ export const MEMBERS: Member[] = [
     image: prarthana,
     imageAlt: "Prarthana smiling on stage with her bass guitar under blue stage lights",
     photoCredit: "Rakshith Chinnu's Photography",
+    headlines: [
+      "Performed with S. P. Balasubrahmanyam",
+      "Collaborated with Arjun Janya, Gurukiran and V. Harikrishna",
+      "On TV in Kannada Kogile and Udaya Singers",
+    ],
     shortBio: "A singer and bass guitarist from a rich musical lineage, holding down the low end.",
     bio: [
       "A passionate singer and bass guitarist from a rich musical lineage, Prarthana was inspired and mentored by her mother, Rama Arvind.",
@@ -142,6 +152,11 @@ export const MEMBERS: Member[] = [
       "She started her career at a very young age under her father's guidance and has grown into an exceptional artist.",
     ],
     keyFact: { value: "1000+", label: "Concerts, across five countries", countUp: true },
+    headlines: [
+      "Karnataka's first female drummer",
+      "Accompanied S. Janaki and K. S. Chithra",
+      "On TV in Sa Re Ga Ma Pa and India's Got Talent",
+    ],
     highlights: [
       {
         label: "Legends",
@@ -209,6 +224,11 @@ export const MEMBERS: Member[] = [
       "From a very young age she has worked as an assistant programmer for movies and albums, and she has more than ten years of experience teaching piano.",
     ],
     keyFact: { value: "10+", label: "Years teaching piano", countUp: true },
+    headlines: [
+      "Performed with S. Janaki and L. R. Eswari",
+      "Assistant programmer for movies and albums",
+      "Toured the USA and South Africa",
+    ],
     highlights: [
       {
         label: "Legends",

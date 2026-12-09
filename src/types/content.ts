@@ -34,6 +34,8 @@ export interface Member {
   bio: string[];
   /** One number worth leading with, e.g. 1000+ concerts. */
   keyFact?: Stat;
+  /** Her three strongest credits, shown in the homepage line-up. Short: one line each. */
+  headlines: string[];
   /** The sections of her profile: film credits, artists, stages, awards and so on. */
   highlights: MemberHighlight[];
   socials: SocialLink[];
