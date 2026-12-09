@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 import { MemberProfile, MemberProfileSkeleton } from "@/components/features/members/MemberProfile";
-import { Container } from "@/components/ui/Container";
-import { Icon } from "@/components/ui/Icon";
 import { MEMBERS, getMember } from "@/content/members";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -16,23 +13,16 @@ export async function generateMetadata({ params }: PageProps<"/band/[slug]">): P
   const member = getMember(slug);
   if (!member) return { title: "Member not found", robots: { index: false } };
   return pageMetadata({
-    title: `${member.name} — ${member.role}`,
-    description: `${member.name} plays ${member.instruments.join(", ").toLowerCase()} in The Ladywood. ${member.shortBio}`,
+    title: `${member.name} — ${member.roleTitle}`,
+    description: `${member.name}, ${member.nickname} of The Ladywood (${member.roleTitle.toLowerCase()}). ${member.shortBio}`,
     path: `/band/${member.slug}`,
   });
 }
 
+/** A member's profile on one screen, phone or laptop. */
 export default function MemberPage({ params }: PageProps<"/band/[slug]">) {
   return (
-    <article className="pt-32 sm:pt-40">
-      <Container>
-        <Link
-          href="/band"
-          className="mb-10 inline-flex min-h-11 items-center gap-2 font-medium text-bone-dim hover:text-ember"
-        >
-          <Icon name="chevron-left" size={18} /> All members
-        </Link>
-      </Container>
+    <article data-single-screen className="flex min-h-svh flex-col pt-[5.5rem] pb-4 sm:pt-24 sm:pb-6 tall:h-svh">
       <Suspense fallback={<MemberProfileSkeleton />}>
         <MemberProfile params={params} />
       </Suspense>

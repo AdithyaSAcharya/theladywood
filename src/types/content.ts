@@ -19,8 +19,12 @@ export interface Member {
   /** What fans call them, e.g. "Priya" for "Dr. Priya Andrew". */
   shortName: string;
   role: string;
-  /** What she is called on stage, shown large in the line-up, e.g. "Flutist". */
+  /** What she is called on stage, shown large in the line-up, e.g. "Flautist". */
   roleTitle: string;
+  /** Her part in the band's sound, from the band profile, e.g. "The Virtuoso". */
+  nickname: string;
+  /** The feel she brings, e.g. "Ethereal & Melodic". */
+  vibe: string;
   instruments: string[];
   image: StaticImageData;
   imageAlt: string;
@@ -28,11 +32,23 @@ export interface Member {
   photoCredit?: string;
   shortBio: string;
   bio: string[];
-  /** Optional facts: the profile only shows the ones that are filled in. */
-  influences?: string[];
-  joined?: number;
-  hometown?: string;
+  /** One number worth leading with, e.g. 1000+ concerts. */
+  keyFact?: Stat;
+  /** The sections of her profile: film credits, artists, stages, awards and so on. */
+  highlights: MemberHighlight[];
   socials: SocialLink[];
+}
+
+/** One section of a member's profile. Shown as its own tab on the member page. */
+export interface MemberHighlight {
+  /** Short tab label, e.g. "Film". */
+  label: string;
+  /** Full heading, e.g. "Film credits". */
+  title: string;
+  /** Sentences, shown as a list. */
+  points?: string[];
+  /** Names of artists, shows or stages, shown as a wall of names. */
+  names?: string[];
 }
 
 export type ShowStatus = "on-sale" | "few-left" | "sold-out" | "free-entry" | "private";
@@ -104,12 +120,6 @@ export interface Testimonial {
   name: string;
   role: string;
   event: string;
-}
-
-export interface Milestone {
-  year: string;
-  title: string;
-  text: string;
 }
 
 export interface Stat {

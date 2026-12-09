@@ -7,15 +7,9 @@ import { MemberCard } from "@/components/features/members/MemberCard";
 import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import {
-  BAND_ACHIEVEMENTS,
-  BAND_INTRO,
-  BAND_MILESTONES,
-  BAND_SOUND,
-  BAND_STATS,
-  BAND_STORY,
-  BAND_VISION,
-} from "@/content/band";
+import Link from "next/link";
+import { Icon } from "@/components/ui/Icon";
+import { BAND_ACHIEVEMENTS, BAND_INTRO, BAND_SOUND, BAND_STATS, BAND_STORY, BAND_VISION } from "@/content/band";
 import { MEMBERS } from "@/content/members";
 import { pageMetadata } from "@/lib/metadata";
 import { reveal, revealStagger } from "@/lib/motion/reveal";
@@ -23,7 +17,7 @@ import { reveal, revealStagger } from "@/lib/motion/reveal";
 export const metadata = pageMetadata({
   title: "About the band",
   description:
-    "The story of The Ladywood, an all-female band blending Indian Classical soul and Contemporary Rock energy: our sound, our journey, our achievements and what we stand for.",
+    "The Ladywood is an all-female collective of elite instrumentalists redefining contemporary folk and fusion: who we are, what we play, our line-up and what we have done so far.",
   path: "/about",
 });
 
@@ -37,7 +31,7 @@ export default function AboutPage() {
           <div>
             <h2 id="story-title" className="overflow-hidden pb-1 text-6xl sm:text-7xl">
               <span className="block" {...reveal("rise")}>
-                How it started
+                Introduction
               </span>
             </h2>
             <div className="mt-8 space-y-6 text-lg leading-relaxed text-bone/90" {...revealStagger()}>
@@ -70,7 +64,7 @@ export default function AboutPage() {
             </p>
             <h2 id="sound-title" className="overflow-hidden pb-1 text-6xl sm:text-7xl">
               <span className="block" {...reveal("rise", 80)}>
-                Warm, loud and honest
+                Genres and styles
               </span>
             </h2>
             <ul className="mt-8 flex flex-wrap gap-2" {...revealStagger("scale")}>
@@ -90,18 +84,32 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section aria-labelledby="journey-title" className="py-20 sm:py-28">
+      <section aria-labelledby="lineup-title" className="py-20 sm:py-28">
         <Container>
-          <SectionHeading id="journey-title" label="The journey" title="Milestones" />
-          <ol className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-5" {...revealStagger()}>
-            {BAND_MILESTONES.map((milestone) => (
-              <li key={milestone.year} className="border-t border-line py-6 pr-2">
-                <p className="font-display text-6xl font-black text-ember">{milestone.year}</p>
-                <h3 className="mt-3 text-3xl">{milestone.title}</h3>
-                <p className="mt-2 text-bone/80">{milestone.text}</p>
+          <SectionHeading id="lineup-title" label="Instruments" title="Four roles, one sound" />
+          <ul {...revealStagger("up", 80)}>
+            {MEMBERS.map((member) => (
+              <li key={member.slug} className="border-b border-line">
+                <Link
+                  href={`/band/${member.slug}`}
+                  className="group grid items-baseline gap-x-6 gap-y-1 py-5 sm:grid-cols-[minmax(0,5fr)_minmax(0,3fr)_minmax(0,4fr)_auto]"
+                >
+                  <span className="font-display text-4xl font-extrabold uppercase transition-colors group-hover:text-ember sm:text-5xl">
+                    {member.nickname}
+                  </span>
+                  <span className="text-lg font-semibold">
+                    {member.role} <span className="font-normal text-bone-dim">· {member.shortName}</span>
+                  </span>
+                  <span className="text-lg text-bone/80">{member.vibe}</span>
+                  <Icon
+                    name="arrow-right"
+                    size={22}
+                    className="hidden text-ember transition-transform group-hover:translate-x-1 sm:block"
+                  />
+                </Link>
               </li>
             ))}
-          </ol>
+          </ul>
         </Container>
       </section>
 
@@ -109,7 +117,7 @@ export default function AboutPage() {
         <Container className="grid gap-12 lg:grid-cols-2 lg:gap-20">
           <div>
             <p className="mb-3 font-semibold text-ember-deep" {...reveal("fade")}>
-              Achievements
+              Between the four of us
             </p>
             <h2 id="achievements-title" className="overflow-hidden pb-1 text-6xl sm:text-7xl">
               <span className="block" {...reveal("rise", 80)}>
@@ -125,7 +133,7 @@ export default function AboutPage() {
             </ul>
           </div>
           <div className="flex flex-col justify-end" {...reveal("up", 200)}>
-            <p className="mb-3 font-semibold text-ember-deep">Identity and vision</p>
+            <p className="mb-3 font-semibold text-ember-deep">What we believe</p>
             <p className="text-2xl leading-snug font-medium sm:text-3xl">{BAND_VISION}</p>
           </div>
         </Container>

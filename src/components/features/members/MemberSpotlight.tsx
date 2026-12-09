@@ -70,16 +70,16 @@ export function MemberSpotlight({ member, index, total }: MemberSpotlightProps) 
         </Link>
 
         {/* On phones the name follows the role word and the photo comes after. */}
-        <div className={`order-1 lg:col-span-7 ${mirrored ? "lg:order-1" : "lg:order-2"}`}>
+        <div className={`@container order-1 lg:col-span-7 ${mirrored ? "lg:order-1" : "lg:order-2"}`}>
           <p className="flex items-center gap-4 font-semibold text-ember" {...reveal("fade")}>
             <span className="tabular-nums">
               {pad(index + 1)} / {pad(total)}
             </span>
             <span aria-hidden="true" className="h-px w-10 bg-ember" />
-            {member.role}
+            {member.nickname}
           </p>
 
-          <h3 id={`spotlight-${member.slug}`} className="mt-4 text-[clamp(3.5rem,8vw,7.5rem)] leading-[0.9]">
+          <h3 id={`spotlight-${member.slug}`} className="mt-4 text-[clamp(2.5rem,14cqi,7.5rem)] leading-[0.9]">
             <span className="sr-only">{member.name}</span>
             <span aria-hidden="true" className="block" {...revealStagger("letter", 45)}>
               <SplitText by="letter" text={member.name} />

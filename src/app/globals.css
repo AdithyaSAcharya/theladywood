@@ -8,6 +8,16 @@
 @import "tailwindcss";
 @import "./motion.css";
 
+/* Screens tall enough to hold a one-screen page (see the member profiles). */
+@custom-variant tall (@media (min-height: 34rem));
+/* Screens where a one-screen page tightens up a little (1280×720 laptops, small phones). */
+@custom-variant short (@media (max-height: 48rem));
+
+/* A one-screen page has nothing below it, so it leaves the footer out. */
+body:has([data-single-screen]) > footer {
+  display: none;
+}
+
 @theme {
   --color-pine: #0e1f17;
   --color-pine-deep: #07120c;

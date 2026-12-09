@@ -32,7 +32,9 @@ export function MemberCard({ member, priority = false }: MemberCardProps) {
               {member.name}
             </Link>
           </h3>
-          <p className="mt-1 text-bone-dim">{member.role}</p>
+          <p className="mt-1 text-bone-dim">
+            {member.roleTitle} · {member.nickname}
+          </p>
         </div>
         <Icon
           name="arrow-up-right"
