@@ -1,4 +1,4 @@
-import heroPhoto from "@/assets/images/shows/2026-11-koppa-3.jpg";
+import heroPhoto from "@/assets/images/shows/2025-02-bengaluru-2.jpg";
 import { BookingCta } from "@/components/features/contact/BookingCta";
 import { ShowStory } from "@/components/features/shows/ShowStory";
 import { Container } from "@/components/ui/Container";
@@ -23,6 +23,7 @@ export default function ShowsPage() {
         title="Some of our shows"
         intro="Exhibitions, concerts and weddings: a few of the stages we have played, in photos. Select any photo to see it full screen."
         image={heroPhoto}
+        imageAlt="The four members of The Ladywood on stage in black, with drumsticks, a bamboo flute, a bass guitar and a keyboard"
       />
       <section aria-label="Shows" className="py-16 sm:py-24">
         <Container>

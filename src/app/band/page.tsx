@@ -1,4 +1,4 @@
-import shoot from "@/assets/images/shows/2026-08-matecia-1.jpg";
+import bandMembers from "@/assets/images/band-members.jpg";
 import { BookingCta } from "@/components/features/contact/BookingCta";
 import { MemberCard } from "@/components/features/members/MemberCard";
 import { Container } from "@/components/ui/Container";
@@ -21,7 +21,8 @@ export default function BandPage() {
         label="The band"
         title="Meet the members"
         intro="Four players, one sound. Tap a member to read their story, see what they play and follow them."
-        image={shoot}
+        image={bandMembers}
+        imageAlt="The four members of The Ladywood on stage, flashing peace signs and a thumbs-up"
       />
       <section aria-label="Band members" className="py-20 sm:py-28">
         <Container>

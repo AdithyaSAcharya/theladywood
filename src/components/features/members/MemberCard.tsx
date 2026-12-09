@@ -26,8 +26,8 @@ export function MemberCard({ member, priority = false }: MemberCardProps) {
         </div>
       </ViewTransition>
       <div className="mt-4 flex items-start justify-between gap-4">
-        <div>
-          <h3 className="text-4xl">
+        <div className="min-w-0">
+          <h3 className="text-4xl lg:text-[clamp(1.75rem,2.6vw,2.25rem)]">
             <Link href={`/band/${member.slug}`} className="after:absolute after:inset-0 hover:text-ember">
               {member.name}
             </Link>

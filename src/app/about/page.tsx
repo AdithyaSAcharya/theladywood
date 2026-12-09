@@ -1,6 +1,6 @@
 import Image from "next/image";
 import about from "@/assets/images/shows/2025-08-matecia-2.jpg";
-import liveImage from "@/assets/images/shows/2026-11-koppa-2.jpg";
+import bandOnStage from "@/assets/images/shows/2026-11-koppa-3.jpg";
 import { StatList } from "@/components/features/band/StatList";
 import { BookingCta } from "@/components/features/contact/BookingCta";
 import { MemberCard } from "@/components/features/members/MemberCard";
@@ -24,7 +24,13 @@ export const metadata = pageMetadata({
 export default function AboutPage() {
   return (
     <>
-      <PageHero label="About the band" title="Our story" intro={BAND_INTRO} image={liveImage} imageAlt="" />
+      <PageHero
+        label="About the band"
+        title="Our story"
+        intro={BAND_INTRO}
+        image={bandOnStage}
+        imageAlt="The Ladywood in festive silk on a red stage, with a hand drum, drumsticks, a bass guitar, a bamboo flute, a keyboard and an electric guitar"
+      />
 
       <section aria-labelledby="story-title" className="py-20 sm:py-28">
         <Container className="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20">
@@ -48,7 +54,7 @@ export default function AboutPage() {
                 fill
                 placeholder="blur"
                 sizes="(min-width: 1024px) 40vw, 100vw"
-                className="object-cover transition-transform duration-[1.4s] ease-(--ease-out-expo) group-hover:scale-105"
+                className="object-cover object-[50%_20%] transition-transform duration-[1.4s] ease-(--ease-out-expo) group-hover:scale-105"
               />
             </div>
             <StatList stats={BAND_STATS} columns={2} className="mt-6" />
