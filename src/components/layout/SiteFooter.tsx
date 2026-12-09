@@ -1,25 +1,18 @@
 import Link from "next/link";
 import { MAIN_NAV, PHONE_HREF, SITE_CONFIG, SOCIAL_LINKS, whatsappHref } from "@/config/site";
+import { FooterWordmark } from "@/components/layout/FooterWordmark";
 import { Container } from "@/components/ui/Container";
 import { BackToTop } from "@/components/ui/BackToTop";
 import { Icon } from "@/components/ui/Icon";
 import { LogoMark } from "@/components/ui/LogoMark";
 import { SocialLinks } from "@/components/ui/SocialLinks";
-import { reveal } from "@/lib/motion/reveal";
 
 export function SiteFooter() {
   const whatsapp = whatsappHref();
   return (
     <footer className="border-t border-line bg-pine-deep pt-16 pb-28 sm:pb-16">
       <Container>
-        <p
-          aria-hidden="true"
-          className="overflow-hidden font-display text-[clamp(4rem,17vw,15rem)] leading-[0.8] font-black text-bone/10 uppercase select-none"
-        >
-          <span className="block" {...reveal("rise")}>
-            Ladywood
-          </span>
-        </p>
+        <FooterWordmark />
 
         <div className="mt-10 grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
