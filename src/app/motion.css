@@ -274,50 +274,44 @@
 
 /* ---------- Hero tagline (see Tagline.tsx) ---------- */
 /* Each word rises out of a soft blur, one after another (--d is set per word).
-   Then a soft ember glow keeps passing along the line, word by word, every few seconds. */
+   Then, every 6 seconds, a band of warm light sweeps across the line: a glowing copy
+   of the text, seen only through a narrow mask that slides from left to right. */
 @layer components {
   .tagline-word {
     display: inline-block;
-    animation:
-      word-in 0.9s var(--ease-out-expo) var(--d, 0ms) both,
-      word-glow 6s ease-in-out calc(var(--d, 0ms) + 1.4s) infinite;
+    animation: word-in 0.9s var(--ease-out-expo) var(--d, 0ms) both;
+  }
+  .tagline-shine {
+    pointer-events: none;
+    color: #fff;
+    text-shadow: 0 0 0.5em rgb(255 140 105 / 0.75);
+    --shine: linear-gradient(100deg, transparent 38%, #000 48%, #000 52%, transparent 62%) 100% 0 / 300% 100% no-repeat;
+    -webkit-mask: var(--shine);
+    mask: var(--shine);
+    animation: shine 6s ease-in-out 2.2s infinite;
   }
 }
 
-/* The tagline always animates, also for visitors whose device asks to reduce motion
-   (it overrides the switch-off in globals.css). For them the words only fade in, with no
-   movement or blur; the glow is a colour change, not movement, so it stays. */
+/* The tagline always animates, also on devices set to reduce motion (this beats the
+   switch-off in globals.css). There the words only fade in, with no movement or blur. */
 @media (prefers-reduced-motion: reduce) {
   .tagline-word {
-    animation:
-      fade-in 0.8s ease-out var(--d, 0ms) both,
-      word-glow 6s ease-in-out calc(var(--d, 0ms) + 1.4s) infinite !important;
+    animation: fade-in 0.8s ease-out var(--d, 0ms) both !important;
+  }
+  .tagline-shine {
+    animation: shine 6s ease-in-out 2.2s infinite !important;
   }
 }
 
-@keyframes word-glow {
-  0%,
-  16%,
+@keyframes shine {
+  0% {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  28%,
   100% {
-    color: var(--color-bone);
-    text-shadow: none;
-  }
-  7% {
-    color: var(--color-ember);
-    text-shadow: 0 0 0.6em rgb(255 91 58 / 0.45);
-  }
-}
-
-@keyframes word-in {
-  from {
-    opacity: 0;
-    filter: blur(8px);
-    transform: translateY(0.45em);
-  }
-  to {
-    opacity: 1;
-    filter: none;
-    transform: none;
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
   }
 }
 

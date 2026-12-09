@@ -13,8 +13,8 @@
 /* Screens where a one-screen page tightens up a little (1280×720 laptops, small phones). */
 @custom-variant short (@media (max-height: 48rem));
 
-/* A one-screen page has nothing below it, so it leaves the footer out. */
-body:has([data-single-screen]) > footer {
+/* A one-screen page (a member profile) has nothing below it, so it leaves the footer out (see HideFooter.tsx). */
+body[data-hide-footer] > footer {
   display: none;
 }
 

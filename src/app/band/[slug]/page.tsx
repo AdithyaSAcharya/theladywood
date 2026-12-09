@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { HideFooter } from "@/components/layout/HideFooter";
 import { MemberProfile, MemberProfileSkeleton } from "@/components/features/members/MemberProfile";
 import { MEMBERS, getMember } from "@/content/members";
 import { pageMetadata } from "@/lib/metadata";
@@ -22,7 +23,8 @@ export async function generateMetadata({ params }: PageProps<"/band/[slug]">): P
 /** A member's profile on one screen, phone or laptop. */
 export default function MemberPage({ params }: PageProps<"/band/[slug]">) {
   return (
-    <article data-single-screen className="flex min-h-svh flex-col pt-[5.5rem] pb-4 sm:pt-24 sm:pb-6 tall:h-svh">
+    <article className="flex min-h-svh flex-col pt-[5.5rem] pb-4 sm:pt-24 sm:pb-6 tall:h-svh">
+      <HideFooter />
       <Suspense fallback={<MemberProfileSkeleton />}>
         <MemberProfile params={params} />
       </Suspense>
