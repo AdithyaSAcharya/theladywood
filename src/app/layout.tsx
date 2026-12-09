@@ -39,7 +39,6 @@ export const metadata: Metadata = {
     "Indian classical rock fusion",
     "band for wedding",
     "band for events",
-    SITE_CONFIG.homeCity,
   ],
   alternates: { canonical: "/" },
   openGraph: {

@@ -23,7 +23,6 @@ function enquiryRows(enquiry: ContactEnquiry): [string, string][] {
     ["Enquiry", enquiry.enquiryType],
     ["Event date", enquiry.eventDate || "—"],
     ["Location", enquiry.location || "—"],
-    ["Budget", enquiry.budget],
   ];
 }
 
@@ -53,15 +52,17 @@ function renderText(enquiry: ContactEnquiry): string {
  */
 export async function sendEnquiryEmail(enquiry: ContactEnquiry): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL ?? SITE_CONFIG.email;
+  const to = process.env.CONTACT_TO_EMAIL?.trim() || SITE_CONFIG.email;
   const from = process.env.CONTACT_FROM_EMAIL;
 
-  if (!apiKey || !from) {
+  if (!apiKey || !from || !to) {
     if (process.env.NODE_ENV !== "production") {
       console.info("[contact] Email is not configured; enquiry logged instead:\n" + renderText(enquiry));
       return;
     }
-    throw new EmailConfigError("RESEND_API_KEY and CONTACT_FROM_EMAIL must be set to send enquiries.");
+    throw new EmailConfigError(
+      "RESEND_API_KEY, CONTACT_FROM_EMAIL and CONTACT_TO_EMAIL must be set to send enquiries.",
+    );
   }
 
   const response = await fetch(RESEND_ENDPOINT, {

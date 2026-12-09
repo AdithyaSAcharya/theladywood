@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { BUDGET_RANGES, CONTACT_LIMITS, ENQUIRY_TYPES, HONEYPOT_FIELD } from "@/constants/enquiry";
+import { CONTACT_LIMITS, ENQUIRY_TYPES, HONEYPOT_FIELD } from "@/constants/enquiry";
 import { describedBy, FormField, inputClass } from "@/components/features/contact/FormField";
 import { buttonClass } from "@/components/ui/ButtonLink";
 import { Icon } from "@/components/ui/Icon";
@@ -13,6 +13,7 @@ interface ContactFormProps {
   /** Null when no contact number is set; WhatsApp options are left out. */
   whatsappHref: string | null;
   email: string;
+  instagramHref: string | null;
 }
 
 interface ApiResponse {
@@ -25,9 +26,16 @@ function isApiResponse(value: unknown): value is ApiResponse {
   return typeof value === "object" && value !== null && "ok" in value;
 }
 
-export function ContactForm({ whatsappHref, email }: ContactFormProps) {
+export function ContactForm({ whatsappHref, email, instagramHref }: ContactFormProps) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<ContactErrors>({});
+
+  // Other ways to reach the band if sending fails; only the ones that are set.
+  const fallbacks = [
+    email && { href: `mailto:${email}`, label: email, external: false },
+    whatsappHref && { href: whatsappHref, label: "on WhatsApp", external: true },
+    instagramHref && { href: instagramHref, label: "on Instagram", external: true },
+  ].filter((fallback) => !!fallback);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -186,23 +194,6 @@ export function ContactForm({ whatsappHref, email }: ContactFormProps) {
         />
       </FormField>
 
-      <FormField id="budget" label="Budget" error={errors.budget}>
-        <select
-          id="budget"
-          name="budget"
-          defaultValue={BUDGET_RANGES[0]}
-          className={inputClass}
-          aria-invalid={!!errors.budget}
-          aria-describedby={describedBy("budget", errors.budget)}
-        >
-          {BUDGET_RANGES.map((range) => (
-            <option key={range} value={range}>
-              {range}
-            </option>
-          ))}
-        </select>
-      </FormField>
-
       <FormField
         id="message"
         label="Tell us about it"
@@ -255,17 +246,22 @@ export function ContactForm({ whatsappHref, email }: ContactFormProps) {
 
       {status === "failed" && (
         <p role="alert" className="border-l-4 border-ember bg-ember/10 p-4 sm:col-span-2">
-          Sorry, your enquiry didn&apos;t send. Please try again, or reach us directly at{" "}
-          <a href={`mailto:${email}`} className="font-semibold underline">
-            {email}
-          </a>
-          {whatsappHref && (
+          Sorry, your enquiry didn&apos;t send. Please try again
+          {fallbacks.length > 0 && (
             <>
-              {" "}
-              or on{" "}
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
-                WhatsApp
-              </a>
+              , or reach us directly{" "}
+              {fallbacks.map((fallback, index) => (
+                <span key={fallback.href}>
+                  {index > 0 && (index === fallbacks.length - 1 ? " or " : ", ")}
+                  <a
+                    href={fallback.href}
+                    {...(fallback.external && { target: "_blank", rel: "noopener noreferrer" })}
+                    className="font-semibold underline"
+                  >
+                    {fallback.label}
+                  </a>
+                </span>
+              ))}
             </>
           )}
           .

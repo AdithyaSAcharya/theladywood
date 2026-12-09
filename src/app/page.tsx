@@ -9,15 +9,8 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TESTIMONIALS } from "@/content/testimonials";
 
-const MARQUEE_ITEMS = [
-  "Original music",
-  "Festivals",
-  "Club nights",
-  "Weddings",
-  "Corporate events",
-  "College fests",
-  "Acoustic sets",
-];
+// The band's four styles (from its profile) and the kinds of shows on the shows page.
+const MARQUEE_ITEMS = ["Filmy", "Classical", "Folk", "Rock", "Concerts", "Exhibitions", "Weddings"];
 
 export default function HomePage() {
   return (

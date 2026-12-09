@@ -12,7 +12,7 @@ import { reveal, revealStagger } from "@/lib/motion/reveal";
 export const metadata = pageMetadata({
   title: "Contact and bookings",
   description:
-    "Book The Ladywood for your festival, venue, wedding, corporate or private event. Send an enquiry, email us or message us on WhatsApp.",
+    "Book The Ladywood for your festival, venue, wedding, corporate or private event. Send an enquiry or message us on Instagram.",
   path: "/contact",
 });
 
@@ -23,6 +23,8 @@ const WHAT_HELPS = [
   "Whether the venue has sound and lights",
 ];
 
+const INSTAGRAM_HREF = SOCIAL_LINKS.find((link) => link.platform === "instagram")?.href ?? null;
+
 export default function ContactPage() {
   const whatsapp = whatsappHref();
   return (
@@ -30,14 +32,14 @@ export default function ContactPage() {
       <PageHero
         label="Contact and bookings"
         title="Let's make some noise"
-        intro="Tell us about your event and we'll come back with availability and a quote, usually within two working days."
+        intro="Tell us about your event and we'll come back with availability and a quote."
       />
 
       <section aria-label="Enquiry form and contact details" className="py-16 sm:py-24">
         <Container className="grid gap-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-20">
           <div {...reveal("up")}>
             <h2 className="mb-8 text-5xl sm:text-6xl">Booking enquiry</h2>
-            <ContactForm whatsappHref={whatsapp} email={SITE_CONFIG.email} />
+            <ContactForm whatsappHref={whatsapp} email={SITE_CONFIG.email} instagramHref={INSTAGRAM_HREF} />
           </div>
 
           <aside className="space-y-10 lg:pt-4" {...revealStagger()}>
@@ -51,35 +53,35 @@ export default function ContactPage() {
               </div>
             )}
 
-            <div>
-              <h2 className="mb-4 font-sans text-base font-semibold tracking-normal text-ember normal-case">
-                Direct contact
-              </h2>
-              <ul className="space-y-3 text-lg">
-                <li className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                  <a
-                    href={`mailto:${SITE_CONFIG.email}`}
-                    className="inline-flex items-center gap-3 break-all hover:text-ember"
-                  >
-                    <Icon name="mail" className="shrink-0" />
-                    {SITE_CONFIG.email}
-                  </a>
-                  <CopyButton value={SITE_CONFIG.email} label="email address" />
-                </li>
-                {PHONE_HREF && (
-                  <li>
-                    <a href={PHONE_HREF} className="inline-flex items-center gap-3 hover:text-ember">
-                      <Icon name="phone" />
-                      {SITE_CONFIG.contactNumber}
-                    </a>
-                  </li>
-                )}
-                <li className="inline-flex items-center gap-3 text-bone/85">
-                  <Icon name="pin" />
-                  Based in {SITE_CONFIG.homeCity}, touring everywhere
-                </li>
-              </ul>
-            </div>
+            {(SITE_CONFIG.email || PHONE_HREF) && (
+              <div>
+                <h2 className="mb-4 font-sans text-base font-semibold tracking-normal text-ember normal-case">
+                  Direct contact
+                </h2>
+                <ul className="space-y-3 text-lg">
+                  {SITE_CONFIG.email && (
+                    <li className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                      <a
+                        href={`mailto:${SITE_CONFIG.email}`}
+                        className="inline-flex items-center gap-3 break-all hover:text-ember"
+                      >
+                        <Icon name="mail" className="shrink-0" />
+                        {SITE_CONFIG.email}
+                      </a>
+                      <CopyButton value={SITE_CONFIG.email} label="email address" />
+                    </li>
+                  )}
+                  {PHONE_HREF && (
+                    <li>
+                      <a href={PHONE_HREF} className="inline-flex items-center gap-3 hover:text-ember">
+                        <Icon name="phone" />
+                        {SITE_CONFIG.contactNumber}
+                      </a>
+                    </li>
+                  )}
+                </ul>
+              </div>
+            )}
 
             <div>
               <h2 className="mb-4 font-sans text-base font-semibold tracking-normal text-ember normal-case">
@@ -99,7 +101,7 @@ export default function ContactPage() {
 
             <div>
               <h2 className="mb-4 font-sans text-base font-semibold tracking-normal text-ember normal-case">
-                Follow the band
+                Message or follow us
               </h2>
               <SocialLinks links={SOCIAL_LINKS} owner={SITE_CONFIG.name} />
             </div>

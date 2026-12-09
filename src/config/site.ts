@@ -1,9 +1,10 @@
 import type { NavItem, SocialLink } from "@/types/content";
 
 /**
- * Site-wide settings. Every contact detail, handle and URL here is a
- * placeholder: replace them with the band's real details before launch.
+ * Site-wide settings. Only real details go here: a contact detail that is not
+ * known yet stays empty, and everything that uses it stays hidden.
  */
+const VERCEL_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 export const SITE_CONFIG = {
   name: "The Ladywood",
   title: "The Ladywood · Indian Classical meets Contemporary Rock",
@@ -13,11 +14,12 @@ export const SITE_CONFIG = {
   description:
     "The Ladywood is an all-female powerhouse delivering a seamless blend of Indian Classical soul and Contemporary Rock energy. See some of our shows, meet the band and book us for your festival, venue, wedding or private event.",
   instagramHandle: "the_ladywood",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://theladywood.com",
+  /** The site's public address. Set NEXT_PUBLIC_SITE_URL once the band has its own domain. */
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? (VERCEL_URL ? `https://${VERCEL_URL}` : "https://theladywood.vercel.app"),
   locale: "en_IN",
-  homeCity: "Bengaluru",
   country: "IN",
-  email: "bookings@theladywood.com",
+  /** The band's booking email. While it is empty, every email link stays hidden. */
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ?? "",
   /**
    * The band's number with country code, e.g. "+91 98123 45678", used for the
    * phone link and every WhatsApp button. While it is empty, both stay hidden.

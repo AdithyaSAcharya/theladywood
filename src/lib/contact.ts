@@ -1,7 +1,6 @@
-import { BUDGET_RANGES, CONTACT_LIMITS, ENQUIRY_TYPES } from "@/constants/enquiry";
+import { CONTACT_LIMITS, ENQUIRY_TYPES } from "@/constants/enquiry";
 
 export type EnquiryType = (typeof ENQUIRY_TYPES)[number];
-export type BudgetRange = (typeof BUDGET_RANGES)[number];
 
 export interface ContactEnquiry {
   name: string;
@@ -10,7 +9,6 @@ export interface ContactEnquiry {
   enquiryType: EnquiryType;
   eventDate: string;
   location: string;
-  budget: BudgetRange;
   message: string;
 }
 
@@ -49,7 +47,6 @@ export function parseContactEnquiry(input: unknown): ContactParseResult {
   const enquiryType = text(raw, "enquiryType");
   const eventDate = text(raw, "eventDate");
   const location = text(raw, "location");
-  const budget = text(raw, "budget") || BUDGET_RANGES[0];
   const message = text(raw, "message");
 
   if (name.length < 2) errors.name = "Please tell us your name.";
@@ -67,8 +64,6 @@ export function parseContactEnquiry(input: unknown): ContactParseResult {
 
   if (location.length > CONTACT_LIMITS.location) errors.location = "Please shorten the location.";
 
-  if (!isOneOf(BUDGET_RANGES, budget)) errors.budget = "Please choose a budget range.";
-
   if (message.length < CONTACT_LIMITS.minMessage) errors.message = "Please add a few details about your enquiry.";
   else if (message.length > CONTACT_LIMITS.message)
     errors.message = `Please keep your message under ${CONTACT_LIMITS.message} characters.`;
@@ -84,7 +79,6 @@ export function parseContactEnquiry(input: unknown): ContactParseResult {
       enquiryType: enquiryType as EnquiryType,
       eventDate,
       location,
-      budget: budget as BudgetRange,
       message,
     },
   };

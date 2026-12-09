@@ -273,11 +273,38 @@
 }
 
 /* ---------- Hero tagline (see Tagline.tsx) ---------- */
-/* Each word rises out of a soft blur, one after another (--d is set per word). */
+/* Each word rises out of a soft blur, one after another (--d is set per word).
+   Then a soft ember glow keeps passing along the line, word by word, every few seconds. */
 @layer components {
   .tagline-word {
     display: inline-block;
-    animation: word-in 0.9s var(--ease-out-expo) var(--d, 0ms) both;
+    animation:
+      word-in 0.9s var(--ease-out-expo) var(--d, 0ms) both,
+      word-glow 6s ease-in-out calc(var(--d, 0ms) + 1.4s) infinite;
+  }
+}
+
+/* The tagline always animates, also for visitors whose device asks to reduce motion
+   (it overrides the switch-off in globals.css). For them the words only fade in, with no
+   movement or blur; the glow is a colour change, not movement, so it stays. */
+@media (prefers-reduced-motion: reduce) {
+  .tagline-word {
+    animation:
+      fade-in 0.8s ease-out var(--d, 0ms) both,
+      word-glow 6s ease-in-out calc(var(--d, 0ms) + 1.4s) infinite !important;
+  }
+}
+
+@keyframes word-glow {
+  0%,
+  16%,
+  100% {
+    color: var(--color-bone);
+    text-shadow: none;
+  }
+  7% {
+    color: var(--color-ember);
+    text-shadow: 0 0 0.6em rgb(255 91 58 / 0.45);
   }
 }
 

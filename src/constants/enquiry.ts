@@ -7,14 +7,6 @@ export const ENQUIRY_TYPES = [
   "Something else",
 ] as const;
 
-export const BUDGET_RANGES = [
-  "Not sure yet",
-  "Under ₹1,00,000",
-  "₹1,00,000 – ₹2,50,000",
-  "₹2,50,000 – ₹5,00,000",
-  "Above ₹5,00,000",
-] as const;
-
 export const CONTACT_LIMITS = {
   name: 80,
   email: 120,

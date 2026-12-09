@@ -42,14 +42,22 @@ export function SiteFooter() {
             <h2 className="mb-4 font-sans text-sm font-semibold tracking-normal text-ember normal-case">Bookings</h2>
             <ul className="space-y-3">
               <li>
-                <a
-                  href={`mailto:${SITE_CONFIG.email}`}
-                  className="inline-flex items-center gap-2 break-all hover:text-ember"
-                >
-                  <Icon name="mail" size={18} className="shrink-0" />
-                  {SITE_CONFIG.email}
-                </a>
+                <Link href="/contact" className="inline-flex items-center gap-2 hover:text-ember">
+                  <Icon name="arrow-right" size={18} />
+                  Booking enquiry
+                </Link>
               </li>
+              {SITE_CONFIG.email && (
+                <li>
+                  <a
+                    href={`mailto:${SITE_CONFIG.email}`}
+                    className="inline-flex items-center gap-2 break-all hover:text-ember"
+                  >
+                    <Icon name="mail" size={18} className="shrink-0" />
+                    {SITE_CONFIG.email}
+                  </a>
+                </li>
+              )}
               {PHONE_HREF && (
                 <li>
                   <a href={PHONE_HREF} className="inline-flex items-center gap-2 hover:text-ember">

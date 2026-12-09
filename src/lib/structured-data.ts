@@ -10,9 +10,8 @@ export function musicGroupJsonLd(members: Member[]): JsonLd {
     name: SITE_CONFIG.name,
     url: SITE_CONFIG.url,
     description: SITE_CONFIG.description,
-    email: SITE_CONFIG.email,
+    ...(SITE_CONFIG.email && { email: SITE_CONFIG.email }),
     genre: ["Indian classical fusion", "Contemporary rock"],
-    foundingLocation: { "@type": "Place", name: SITE_CONFIG.homeCity },
     sameAs: SOCIAL_LINKS.map((link) => link.href),
     member: members.map((member) => ({
       "@type": "OrganizationRole",
