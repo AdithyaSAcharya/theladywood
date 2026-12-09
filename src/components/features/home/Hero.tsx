@@ -1,34 +1,33 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Suspense } from "react";
-import hero from "@/assets/images/hero.jpg";
+import hero from "@/assets/images/shows/2025-02-bengaluru-2.jpg";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { Tagline } from "@/components/features/home/Tagline";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
+import { SHOWS } from "@/content/shows";
 import { dateParts } from "@/lib/dates";
-import { getShowSchedule } from "@/lib/shows";
 
-async function NextShowChip() {
-  const { upcoming } = await getShowSchedule();
-  const next = upcoming[0];
-  if (!next) return null;
-  const { day, month } = dateParts(next.date);
+/** Points to the newest show on the shows page. */
+function LatestShowChip() {
+  const latest = SHOWS[0];
+  if (!latest) return null;
+  const { day, month } = dateParts(latest.startDate);
 
   return (
     <Link
-      href="/shows"
+      href={`/shows#${latest.slug}`}
       className="group inline-flex items-center gap-4 border border-line bg-pine-deep/70 py-2.5 pr-4 pl-2.5 backdrop-blur transition-colors hover:border-ember"
     >
-      <span className="animate-pulse-ring bg-ember px-2.5 py-1 text-center font-display leading-none font-black text-pine-deep uppercase">
+      <span className="bg-ember px-2.5 py-1 text-center font-display leading-none font-black text-pine-deep uppercase">
         <span className="block text-2xl">{day}</span>
         <span className="block text-xs">{month}</span>
       </span>
       <span className="text-sm leading-snug">
-        <span className="block text-bone-dim">Next show</span>
+        <span className="block text-bone-dim">Latest show</span>
         <span className="font-semibold">
-          {next.city} · {next.venue}
+          {latest.event} · {latest.city}
         </span>
       </span>
       <Icon name="arrow-right" size={18} className="text-ember transition-transform group-hover:translate-x-1" />
@@ -43,7 +42,7 @@ export function Hero() {
       <div className="hero-parallax absolute inset-0 -z-20">
         <Image
           src={hero}
-          alt="The Ladywood on stage under red and violet lights, in front of a crowd with hands in the air"
+          alt="The four members of The Ladywood on stage in black, posing with drumsticks, a bamboo flute, a bass guitar and a keyboard"
           fill
           priority
           placeholder="blur"
@@ -81,9 +80,7 @@ export function Hero() {
             </Magnetic>
           </div>
           <div className="animate-fade-up anim-delay-900">
-            <Suspense fallback={null}>
-              <NextShowChip />
-            </Suspense>
+            <LatestShowChip />
           </div>
         </div>
       </Container>

@@ -1,5 +1,4 @@
 import { SITE_CONFIG, SOCIAL_LINKS, absoluteUrl } from "@/config/site";
-import { utcOffset } from "@/lib/dates";
 import type { Member, Show } from "@/types/content";
 
 type JsonLd = Record<string, unknown>;
@@ -35,34 +34,25 @@ export function personJsonLd(member: Member): JsonLd {
   };
 }
 
+/** Past shows as schema.org events. Private events, such as weddings, are left out. */
 export function musicEventsJsonLd(shows: Show[]): JsonLd[] {
   return shows
-    .filter((show) => show.status !== "private")
+    .filter((show) => !show.private)
     .map((show) => ({
       "@context": "https://schema.org",
       "@type": "MusicEvent",
-      name: `${SITE_CONFIG.name} at ${show.venue}`,
-      description: show.description,
-      startDate: `${show.date}T${show.startTime}:00${utcOffset(SITE_CONFIG.timeZone, show.date)}`,
+      name: `${SITE_CONFIG.name} at ${show.event}`,
+      startDate: show.startDate,
+      ...(show.endDate && { endDate: show.endDate }),
       eventStatus: "https://schema.org/EventScheduled",
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      image: show.photos.map((photo) => absoluteUrl(photo.src.src)),
       location: {
         "@type": "Place",
-        name: show.venue,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: show.address,
-          addressLocality: show.city,
-          addressCountry: SITE_CONFIG.country,
-        },
+        name: show.venue ?? show.city,
+        address: { "@type": "PostalAddress", addressLocality: show.city, addressCountry: SITE_CONFIG.country },
       },
       performer: { "@type": "MusicGroup", name: SITE_CONFIG.name, url: SITE_CONFIG.url },
-      ...(show.ticketUrl && {
-        offers: {
-          "@type": "Offer",
-          url: show.ticketUrl,
-          availability: show.status === "sold-out" ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
-        },
-      }),
+      ...(show.presenter && { organizer: { "@type": "Organization", name: show.presenter } }),
     }));
 }

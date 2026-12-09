@@ -3,20 +3,22 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { Icon } from "@/components/ui/Icon";
-import type { GalleryImage } from "@/types/content";
+import type { ShowPhoto } from "@/types/content";
 
 interface LightboxProps {
-  images: GalleryImage[];
+  photos: ShowPhoto[];
+  /** Shown under every photo, e.g. the show's name. */
+  caption: string;
   index: number;
   onIndexChange: (index: number) => void;
   onClose: () => void;
 }
 
 /** Full-screen viewer built on <dialog>: focus trap, Escape and backdrop close come from the browser. */
-export function Lightbox({ images, index, onIndexChange, onClose }: LightboxProps) {
+export function Lightbox({ photos, caption, index, onIndexChange, onClose }: LightboxProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const image = images[index];
-  const count = images.length;
+  const photo = photos[index];
+  const count = photos.length;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -34,7 +36,7 @@ export function Lightbox({ images, index, onIndexChange, onClose }: LightboxProp
     return () => document.removeEventListener("keydown", onKey);
   }, [index, count, onIndexChange]);
 
-  if (!image) return null;
+  if (!photo) return null;
 
   const navButton =
     "grid size-12 place-items-center bg-bone/10 text-bone transition-colors hover:bg-ember hover:text-pine-deep";
@@ -65,9 +67,9 @@ export function Lightbox({ images, index, onIndexChange, onClose }: LightboxProp
 
         <figure className="relative mx-4 min-h-0 flex-1 sm:mx-20">
           <Image
-            key={image.id}
-            src={image.src}
-            alt={image.alt}
+            key={photo.src.src}
+            src={photo.src}
+            alt={photo.alt}
             fill
             placeholder="blur"
             sizes="100vw"
@@ -84,7 +86,7 @@ export function Lightbox({ images, index, onIndexChange, onClose }: LightboxProp
           >
             <Icon name="chevron-left" size={24} />
           </button>
-          <p className="text-center font-medium">{image.caption}</p>
+          <p className="text-center font-medium">{caption}</p>
           <button
             type="button"
             onClick={() => onIndexChange((index + 1) % count)}

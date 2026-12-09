@@ -1,65 +1,38 @@
-import { Suspense } from "react";
-import liveImage from "@/assets/images/gallery/live-3.jpg";
+import heroPhoto from "@/assets/images/shows/2026-11-koppa-3.jpg";
 import { BookingCta } from "@/components/features/contact/BookingCta";
-import { ShowList, ShowListSkeleton } from "@/components/features/shows/ShowList";
+import { ShowStory } from "@/components/features/shows/ShowStory";
 import { Container } from "@/components/ui/Container";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHero } from "@/components/ui/PageHero";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SHOWS } from "@/content/shows";
 import { pageMetadata } from "@/lib/metadata";
-import { getShowSchedule } from "@/lib/shows";
 import { musicEventsJsonLd } from "@/lib/structured-data";
 
 export const metadata = pageMetadata({
-  title: "Shows and events",
+  title: "Some of our shows",
   description:
-    "Upcoming The Ladywood shows: dates, venues, cities, timings and tickets. Plus a look back at recent performances.",
+    "Photos from some of The Ladywood's shows: exhibitions in Bengaluru and Delhi, the Matecia concert at Yashobhoomi and a wedding reception in Koppa.",
   path: "/shows",
 });
-
-async function Schedule() {
-  const { upcoming, past } = await getShowSchedule();
-  return (
-    <>
-      <section aria-labelledby="upcoming-title" className="py-20 sm:py-28">
-        <Container>
-          <SectionHeading id="upcoming-title" label={`${upcoming.length} dates announced`} title="Upcoming" />
-          <ShowList shows={upcoming} detailed />
-        </Container>
-      </section>
-
-      {past.length > 0 && (
-        <section aria-labelledby="past-title" className="bg-pine-deep py-20 sm:py-28">
-          <Container>
-            <SectionHeading id="past-title" label="Recently played" title="Past shows" />
-            <ShowList shows={past} past />
-          </Container>
-        </section>
-      )}
-      <JsonLd data={musicEventsJsonLd(upcoming)} />
-    </>
-  );
-}
 
 export default function ShowsPage() {
   return (
     <>
       <PageHero
-        label="Shows and events"
-        title="On the road"
-        intro="Dates, venues and tickets for every announced show. Want us in your city or at your event? Get in touch."
-        image={liveImage}
+        label="Shows"
+        title="Some of our shows"
+        intro="Exhibitions, concerts and weddings: a few of the stages we have played, in photos. Select any photo to see it full screen."
+        image={heroPhoto}
       />
-      <Suspense
-        fallback={
-          <Container className="py-20 sm:py-28">
-            <ShowListSkeleton rows={5} />
-          </Container>
-        }
-      >
-        <Schedule />
-      </Suspense>
+      <section aria-label="Shows" className="py-16 sm:py-24">
+        <Container>
+          {SHOWS.map((show, index) => (
+            <ShowStory key={show.slug} show={show} number={index + 1} total={SHOWS.length} />
+          ))}
+        </Container>
+      </section>
       <BookingCta title="Bring us to your stage" />
+      <JsonLd data={musicEventsJsonLd(SHOWS)} />
     </>
   );
 }

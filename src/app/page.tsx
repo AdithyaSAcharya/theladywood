@@ -1,11 +1,10 @@
 import { BookingCta } from "@/components/features/contact/BookingCta";
-import { FeaturedPhotos } from "@/components/features/home/FeaturedPhotos";
 import { Hero } from "@/components/features/home/Hero";
 import { IntroSection } from "@/components/features/home/IntroSection";
 import { LatestRelease } from "@/components/features/home/LatestRelease";
 import { LineUp } from "@/components/features/home/LineUp";
 import { Marquee } from "@/components/features/home/Marquee";
-import { UpcomingShows } from "@/components/features/home/UpcomingShows";
+import { RecentShows } from "@/components/features/home/RecentShows";
 import { TestimonialCarousel } from "@/components/features/testimonials/TestimonialCarousel";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -28,9 +27,8 @@ export default function HomePage() {
       <Marquee items={MARQUEE_ITEMS} />
       <IntroSection />
       <LineUp />
-      <UpcomingShows />
+      <RecentShows />
       <LatestRelease />
-      <FeaturedPhotos />
 
       <section aria-labelledby="testimonials-title" className="bg-pine-deep py-20 sm:py-28">
         <Container>

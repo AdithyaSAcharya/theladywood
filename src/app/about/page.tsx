@@ -1,6 +1,6 @@
 import Image from "next/image";
-import about from "@/assets/images/about.jpg";
-import liveImage from "@/assets/images/gallery/live-4.jpg";
+import about from "@/assets/images/shows/2025-08-matecia-2.jpg";
+import liveImage from "@/assets/images/shows/2026-11-koppa-2.jpg";
 import { StatList } from "@/components/features/band/StatList";
 import { BookingCta } from "@/components/features/contact/BookingCta";
 import { MemberCard } from "@/components/features/members/MemberCard";
@@ -44,7 +44,7 @@ export default function AboutPage() {
             <div className="group relative aspect-4/3 overflow-hidden" {...reveal("clip")}>
               <Image
                 src={about}
-                alt="The Ladywood photographed together in the studio"
+                alt="The four members of The Ladywood in matching red tops at an exhibition hall"
                 fill
                 placeholder="blur"
                 sizes="(min-width: 1024px) 40vw, 100vw"

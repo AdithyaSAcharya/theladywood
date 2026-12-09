@@ -1,5 +1,5 @@
-import liveImage from "@/assets/images/gallery/live-6.jpg";
-import soundcloudPoster from "@/assets/images/gallery/promo-2.jpg";
+import liveImage from "@/assets/images/shows/2026-08-matecia-2.jpg";
+import soundcloudPoster from "@/assets/images/music/soundcloud-poster.jpg";
 import { EmbedPlayer } from "@/components/features/music/EmbedPlayer";
 import { ReleaseCard } from "@/components/features/music/ReleaseCard";
 import { Container } from "@/components/ui/Container";

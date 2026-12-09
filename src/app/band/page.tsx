@@ -1,4 +1,4 @@
-import shoot from "@/assets/images/gallery/shoot-3.jpg";
+import shoot from "@/assets/images/shows/2026-08-matecia-1.jpg";
 import { BookingCta } from "@/components/features/contact/BookingCta";
 import { MemberCard } from "@/components/features/members/MemberCard";
 import { Container } from "@/components/ui/Container";

@@ -9,7 +9,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 // Read once at module scope: the asset is the same for every request.
-const heroData = await readFile(join(process.cwd(), "src/assets/images/hero.jpg"), "base64");
+const heroData = await readFile(join(process.cwd(), "src/assets/images/shows/2025-02-bengaluru-2.jpg"), "base64");
 const heroSrc = `data:image/jpeg;base64,${heroData}`;
 const logoSrc = `data:image/svg+xml,${encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${LOGO_VIEWBOX}"><path fill="#efe9dc" fill-rule="evenodd" d="${LOGO_PATH}"/></svg>`,

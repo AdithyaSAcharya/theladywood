@@ -53,40 +53,33 @@ export interface MemberHighlight {
   names?: string[];
 }
 
-export type ShowStatus = "on-sale" | "few-left" | "sold-out" | "free-entry" | "private";
-export type ShowType = "Headline" | "Festival" | "Support" | "Private event";
-
-export interface Show {
-  id: string;
-  /** Local calendar date in the band's time zone, YYYY-MM-DD. */
-  date: string;
-  /** 24-hour local time, HH:MM. */
-  startTime: string;
-  doorsTime?: string;
-  venue: string;
-  city: string;
-  address: string;
-  type: ShowType;
-  status: ShowStatus;
-  ticketUrl?: string;
-  mapUrl?: string;
-  lineup?: string[];
-  description: string;
-}
-
-export interface ShowSchedule {
-  upcoming: Show[];
-  past: Show[];
-}
-
-export type GalleryCategory = "live" | "photoshoot" | "promo";
-
-export interface GalleryImage {
-  id: string;
+export interface ShowPhoto {
   src: StaticImageData;
+  /** Describes the photo for screen readers and search engines. */
   alt: string;
-  category: GalleryCategory;
-  caption: string;
+}
+
+/** A show the band has played, with photos from it. */
+export interface Show {
+  /** Also the anchor on the shows page: /shows#slug. */
+  slug: string;
+  /** The event's name, e.g. "Matecia 2025". */
+  event: string;
+  /** What kind of booking it was, e.g. "Exhibition" or "Wedding reception". */
+  kind: string;
+  presenter?: string;
+  venue?: string;
+  city: string;
+  /** First day, YYYY-MM-DD. */
+  startDate: string;
+  /** Last day of a multi-day event, YYYY-MM-DD. */
+  endDate?: string;
+  /** Only the first day is known: printed as "From 22 Feb 2025". */
+  endUnknown?: boolean;
+  /** Private events are left out of search-engine event listings. */
+  private?: boolean;
+  /** The first photo is the cover. */
+  photos: ShowPhoto[];
 }
 
 export type EmbedSource =

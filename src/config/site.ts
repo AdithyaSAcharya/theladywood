@@ -11,12 +11,10 @@ export const SITE_CONFIG = {
   tagline:
     "An all-female powerhouse delivering a seamless blend of Indian Classical soul and Contemporary Rock energy.",
   description:
-    "The Ladywood is an all-female powerhouse delivering a seamless blend of Indian Classical soul and Contemporary Rock energy. See upcoming shows, listen to our music, meet the band and book us for your festival, venue, wedding or private event.",
+    "The Ladywood is an all-female powerhouse delivering a seamless blend of Indian Classical soul and Contemporary Rock energy. See some of our shows, listen to our music, meet the band and book us for your festival, venue, wedding or private event.",
   instagramHandle: "the_ladywood",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://theladywood.com",
   locale: "en_IN",
-  /** Show dates are stored and displayed in this time zone. */
-  timeZone: "Asia/Kolkata",
   homeCity: "Bengaluru",
   country: "IN",
   email: "bookings@theladywood.com",
@@ -33,7 +31,6 @@ export const MAIN_NAV: NavItem[] = [
   { label: "Band", href: "/band" },
   { label: "Shows", href: "/shows" },
   { label: "Music", href: "/music" },
-  { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },
 ];
 
