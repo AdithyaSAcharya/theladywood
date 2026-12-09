@@ -321,3 +321,26 @@
     translate: calc(var(--drift, 10%) * -1) 0;
   }
 }
+
+/* ---------- Testimonials (see TestimonialCarousel.tsx) ---------- */
+@layer components {
+  /* Each word of the quote on show rises out of a soft blur (--d is set per word). */
+  .quote-word {
+    display: inline-block;
+    animation: word-in 0.8s var(--ease-out-expo) var(--d, 0ms) both;
+  }
+  /* Fills while a quote is on show; the carousel moves on when it ends. */
+  .quote-progress {
+    transform-origin: left;
+    animation: quote-progress var(--quote-ms, 8000ms) linear both;
+  }
+}
+
+@keyframes quote-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}

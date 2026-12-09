@@ -16,7 +16,8 @@ export type IconName =
   | "chevron-left"
   | "chevron-right"
   | "copy"
-  | "check";
+  | "check"
+  | "pause";
 
 const PATHS: Record<IconName, React.ReactNode> = {
   instagram: (
@@ -95,6 +96,7 @@ const PATHS: Record<IconName, React.ReactNode> = {
     </>
   ),
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
+  pause: <path d="M9 5.5v13M15 5.5v13" />,
 };
 
 interface IconProps extends SVGProps<SVGSVGElement> {

@@ -75,8 +75,8 @@ export function Hero() {
               </ButtonLink>
             </Magnetic>
             <Magnetic>
-              <ButtonLink href="/music" variant="outline" icon="play">
-                Listen now
+              <ButtonLink href="/band" variant="outline" icon="arrow-up-right">
+                Meet the band
               </ButtonLink>
             </Magnetic>
           </div>

@@ -6,7 +6,7 @@ import { LatestRelease } from "@/components/features/home/LatestRelease";
 import { LineUp } from "@/components/features/home/LineUp";
 import { Marquee } from "@/components/features/home/Marquee";
 import { UpcomingShows } from "@/components/features/home/UpcomingShows";
-import { TestimonialList } from "@/components/features/testimonials/TestimonialList";
+import { TestimonialCarousel } from "@/components/features/testimonials/TestimonialCarousel";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TESTIMONIALS } from "@/content/testimonials";
@@ -35,7 +35,7 @@ export default function HomePage() {
       <section aria-labelledby="testimonials-title" className="bg-pine-deep py-20 sm:py-28">
         <Container>
           <SectionHeading id="testimonials-title" label="Kind words" title="What organisers say" />
-          <TestimonialList testimonials={TESTIMONIALS} />
+          <TestimonialCarousel testimonials={TESTIMONIALS} />
         </Container>
       </section>
 
