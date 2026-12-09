@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import hero from "@/assets/images/shows/2025-02-bengaluru-2.jpg";
+import hero from "@/assets/images/hero.jpg";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { Tagline } from "@/components/features/home/Tagline";
@@ -35,27 +35,34 @@ function LatestShowChip() {
   );
 }
 
+/**
+ * Phones: the photo fills the screen; the title sits on the dark wall above
+ * the band's heads and everything else sits low, over their legs, so no text
+ * covers a face. Laptops and up: the photo becomes a tall panel on the right
+ * and the title is sized to stop short of it.
+ */
 export function Hero() {
   return (
     <section className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden pt-24 pb-10 sm:pt-32 sm:pb-16">
       {/* Drifts slower than the page while scrolling; the photo settles in on load. */}
-      <div className="hero-parallax absolute inset-0 -z-20">
+      <div className="hero-parallax absolute inset-0 -z-20 lg:left-auto lg:w-[42vw]">
         <Image
           src={hero}
-          alt="The four members of The Ladywood on stage in black, posing with drumsticks, a bamboo flute, a bass guitar and a keyboard"
+          alt="The four members of The Ladywood smiling together in front of a dark stage screen"
           fill
           priority
           placeholder="blur"
-          sizes="100vw"
-          className="animate-settle object-cover object-top"
+          sizes="(min-width: 1024px) 42vw, 100vw"
+          className="animate-settle object-cover object-top lg:object-bottom"
         />
+        {/* Shade only where text sits: the top for the header and title, the bottom for the buttons. On wider screens, also the panel's left edge. */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(14_31_23/0.6),transparent_24%,transparent_50%,rgb(14_31_23/0.88)_76%,var(--color-pine))] lg:bg-[linear-gradient(to_right,var(--color-pine),transparent_30%),linear-gradient(to_top,var(--color-pine),transparent_28%),linear-gradient(to_bottom,rgb(14_31_23/0.7),transparent_18%)]" />
       </div>
-      <div className="absolute inset-0 -z-10 bg-linear-to-t from-pine via-pine/40 to-pine/10" />
 
-      <Container className="hero-recede">
-        <Tagline className="mb-4 max-w-lg text-lg font-medium text-balance sm:text-xl" />
+      <Container className="hero-recede flex flex-1 flex-col lg:flex-none">
+        <Tagline className="mb-4 max-w-lg text-lg font-medium text-balance max-lg:mt-auto max-lg:pt-8 sm:text-xl" />
         {/* Sized by width and by height, so the whole hero fits on short laptop screens. */}
-        <h1 className="text-[length:clamp(3.5rem,min(19vw,calc((100svh_-_26rem)/1.75)),17rem)] leading-[0.8] font-black tracking-tight">
+        <h1 className="text-[length:clamp(3.5rem,min(19vw,calc((100svh_-_26rem)/1.75)),17rem)] leading-[0.8] font-black tracking-tight max-lg:order-first lg:text-[length:clamp(3.5rem,min(12vw,calc((100svh_-_26rem)/1.75)),12rem)]">
           <span className="block overflow-hidden py-[0.04em]">
             <span className="block animate-rise anim-delay-150">The</span>
           </span>{" "}
@@ -66,7 +73,7 @@ export function Hero() {
           </span>
         </h1>
 
-        <div className="mt-6 flex flex-col gap-5 sm:mt-10 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-5 lg:mt-10 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex animate-fade-up flex-wrap gap-3 anim-delay-750">
             <Magnetic>
               <ButtonLink href="/contact" icon="arrow-right">
@@ -79,7 +86,8 @@ export function Hero() {
               </ButtonLink>
             </Magnetic>
           </div>
-          <div className="animate-fade-up anim-delay-900">
+          {/* Hidden on short phones, where it would cover the band. */}
+          <div className="animate-fade-up anim-delay-900 max-lg:[@media(max-height:44rem)]:hidden">
             <LatestShowChip />
           </div>
         </div>
