@@ -1,6 +1,6 @@
 import type { StaticImageData } from "next/image";
 
-export type SocialPlatform = "instagram" | "facebook" | "youtube" | "spotify" | "soundcloud" | "apple-music";
+export type SocialPlatform = "instagram" | "youtube";
 
 export interface SocialLink {
   platform: SocialPlatform;
@@ -80,33 +80,6 @@ export interface Show {
   private?: boolean;
   /** The first photo is the cover. */
   photos: ShowPhoto[];
-}
-
-export type EmbedSource =
-  | { provider: "spotify"; kind: "album" | "track" | "artist" | "playlist"; id: string }
-  | { provider: "soundcloud"; url: string }
-  | { provider: "youtube"; id: string };
-
-export interface Release {
-  slug: string;
-  title: string;
-  type: "Single" | "EP" | "Album";
-  year: number;
-  cover: StaticImageData;
-  coverAlt: string;
-  description: string;
-  tracks: string[];
-  embed: EmbedSource;
-  links: SocialLink[];
-}
-
-export interface Video {
-  id: string;
-  title: string;
-  description: string;
-  poster: StaticImageData;
-  posterAlt: string;
-  embed: Extract<EmbedSource, { provider: "youtube" }>;
 }
 
 export interface Testimonial {

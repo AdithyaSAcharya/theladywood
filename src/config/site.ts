@@ -11,7 +11,7 @@ export const SITE_CONFIG = {
   tagline:
     "An all-female powerhouse delivering a seamless blend of Indian Classical soul and Contemporary Rock energy.",
   description:
-    "The Ladywood is an all-female powerhouse delivering a seamless blend of Indian Classical soul and Contemporary Rock energy. See some of our shows, listen to our music, meet the band and book us for your festival, venue, wedding or private event.",
+    "The Ladywood is an all-female powerhouse delivering a seamless blend of Indian Classical soul and Contemporary Rock energy. See some of our shows, meet the band and book us for your festival, venue, wedding or private event.",
   instagramHandle: "the_ladywood",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://theladywood.com",
   locale: "en_IN",
@@ -30,11 +30,11 @@ export const MAIN_NAV: NavItem[] = [
   { label: "About", href: "/about" },
   { label: "Band", href: "/band" },
   { label: "Shows", href: "/shows" },
-  { label: "Music", href: "/music" },
   { label: "Contact", href: "/contact" },
 ];
 
-// Only confirmed accounts: add YouTube, Spotify and the rest once they are known.
+// The band is on Instagram and YouTube only. Add the YouTube channel here once its link is known:
+// { platform: "youtube", label: "YouTube", href: "https://www.youtube.com/@…" },
 export const SOCIAL_LINKS: SocialLink[] = [
   { platform: "instagram", label: "Instagram", href: "https://www.instagram.com/the_ladywood/" },
 ];

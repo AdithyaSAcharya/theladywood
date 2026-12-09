@@ -1,7 +1,6 @@
 import { BookingCta } from "@/components/features/contact/BookingCta";
 import { Hero } from "@/components/features/home/Hero";
 import { IntroSection } from "@/components/features/home/IntroSection";
-import { LatestRelease } from "@/components/features/home/LatestRelease";
 import { LineUp } from "@/components/features/home/LineUp";
 import { Marquee } from "@/components/features/home/Marquee";
 import { RecentShows } from "@/components/features/home/RecentShows";
@@ -28,9 +27,8 @@ export default function HomePage() {
       <IntroSection />
       <LineUp />
       <RecentShows />
-      <LatestRelease />
 
-      <section aria-labelledby="testimonials-title" className="bg-pine-deep py-20 sm:py-28">
+      <section aria-labelledby="testimonials-title" className="py-20 sm:py-28">
         <Container>
           <SectionHeading id="testimonials-title" label="Kind words" title="What organisers say" />
           <TestimonialCarousel testimonials={TESTIMONIALS} />
