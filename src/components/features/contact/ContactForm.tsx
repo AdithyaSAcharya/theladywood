@@ -5,6 +5,7 @@ import { CONTACT_LIMITS, ENQUIRY_TYPES, HONEYPOT_FIELD } from "@/constants/enqui
 import { describedBy, FormField, inputClass } from "@/components/features/contact/FormField";
 import { buttonClass } from "@/components/ui/ButtonLink";
 import { Icon } from "@/components/ui/Icon";
+import { LogoMark } from "@/components/ui/LogoMark";
 import { parseContactEnquiry, type ContactErrors } from "@/lib/contact";
 
 type Status = "idle" | "sending" | "sent" | "failed";
@@ -231,10 +232,7 @@ export function ContactForm({ whatsappHref, email, instagramHref }: ContactFormP
         >
           {sending ? "Sending…" : "Send enquiry"}
           {sending ? (
-            <span
-              aria-hidden="true"
-              className="size-4 animate-spin rounded-full border-2 border-current border-r-transparent"
-            />
+            <LogoMark className="h-5 w-auto animate-[logo-breathe_1.2s_ease-in-out_infinite]" />
           ) : (
             <Icon name="arrow-right" size={20} />
           )}

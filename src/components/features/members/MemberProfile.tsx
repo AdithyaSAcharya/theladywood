@@ -11,6 +11,7 @@ import { SplitText } from "@/components/ui/SplitText";
 import { MEMBERS, getMember } from "@/content/members";
 import { reveal, revealStagger } from "@/lib/motion/reveal";
 import { personJsonLd } from "@/lib/structured-data";
+import { LogoLoader } from "@/components/ui/LogoLoader";
 
 interface MemberProfileProps {
   params: Promise<{ slug: string }>;
@@ -53,11 +54,6 @@ export async function MemberProfile({ params }: MemberProfileProps) {
             />
           </div>
         </ViewTransition>
-        {member.photoCredit && (
-          <p className="absolute inset-x-0 bottom-0 hidden bg-linear-to-t from-pine-deep/90 to-transparent px-4 pt-10 pb-3 text-sm text-bone/80 lg:block">
-            Photo: {member.photoCredit}
-          </p>
-        )}
       </div>
 
       <header className="@container col-start-2 row-start-1 self-end lg:self-start">
@@ -96,7 +92,6 @@ export async function MemberProfile({ params }: MemberProfileProps) {
           bio={member.bio}
           instruments={member.instruments}
           keyFact={member.keyFact}
-          photoCredit={member.photoCredit}
           highlights={member.highlights}
         />
       </div>
@@ -140,15 +135,11 @@ export async function MemberProfile({ params }: MemberProfileProps) {
 }
 
 /** Same footprint as the profile, so nothing jumps when it arrives. */
+/** Shown while a profile loads. */
 export function MemberProfileSkeleton() {
   return (
-    <Container aria-hidden="true" className={`${GRID} animate-pulse`}>
-      <div className="col-start-1 row-start-1 aspect-4/5 bg-bone/10 lg:row-span-3 lg:aspect-auto lg:h-full" />
-      <div className="col-start-2 row-start-1 space-y-3 self-end lg:self-start">
-        <div className="h-4 w-24 bg-bone/10" />
-        <div className="h-12 w-3/4 bg-bone/10 lg:h-24" />
-      </div>
-      <div className="col-span-2 row-start-2 bg-bone/5 lg:col-span-1 lg:col-start-2" />
-    </Container>
+    <div className="flex flex-1 items-center justify-center">
+      <LogoLoader label="Loading the profile" className="h-20" />
+    </div>
   );
 }

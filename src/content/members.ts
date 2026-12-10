@@ -90,7 +90,6 @@ export const MEMBERS: Member[] = [
     instruments: ["Bass guitar", "Vocals"],
     image: prarthana,
     imageAlt: "Prarthana smiling on stage with her bass guitar under blue stage lights",
-    photoCredit: "Rakshith Chinnu's Photography",
     headlines: [
       "Performed with S. P. Balasubrahmanyam",
       "Collaborated with Arjun Janya, Gurukiran and V. Harikrishna",
@@ -145,7 +144,6 @@ export const MEMBERS: Member[] = [
     instruments: ["Drums", "Rhythm pad"],
     image: priya,
     imageAlt: "Dr. Priya Andrew smiling behind her drum kit, framed by cymbals",
-    photoCredit: "Sachin Sacz Photography",
     shortBio: "An established drummer and rhythm pad player, the powerhouse behind the kit.",
     bio: [
       "Dr. Priya Andrew is an established drummer and the one and only female drummer in Karnataka. Beyond the kit, she is a versatile rhythm pad player who can play any genre of music.",

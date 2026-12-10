@@ -8,7 +8,6 @@ interface MemberTabsProps {
   bio: string[];
   instruments: string[];
   keyFact?: Stat;
-  photoCredit?: string;
   highlights: MemberHighlight[];
 }
 
@@ -20,7 +19,7 @@ const STORY: MemberHighlight = { label: "Story", title: "Story" };
  * Every panel is in the HTML; only the chosen one is shown, so the page
  * fits on one screen.
  */
-export function MemberTabs({ slug, bio, instruments, keyFact, photoCredit, highlights }: MemberTabsProps) {
+export function MemberTabs({ slug, bio, instruments, keyFact, highlights }: MemberTabsProps) {
   const sections = [STORY, ...highlights];
   const [active, setActive] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -117,7 +116,7 @@ export function MemberTabs({ slug, bio, instruments, keyFact, photoCredit, highl
           className="min-h-0 flex-1 [scrollbar-width:thin] overflow-y-auto overscroll-contain pt-5 focus-visible:outline-offset-4 short:pt-3"
         >
           {index === 0 ? (
-            <StoryPanel bio={bio} instruments={instruments} keyFact={keyFact} photoCredit={photoCredit} />
+            <StoryPanel bio={bio} instruments={instruments} keyFact={keyFact} />
           ) : (
             <HighlightPanel section={section} />
           )}
@@ -135,7 +134,7 @@ export function MemberTabs({ slug, bio, instruments, keyFact, photoCredit, highl
   );
 }
 
-function StoryPanel({ bio, instruments, keyFact, photoCredit }: Omit<MemberTabsProps, "slug" | "highlights">) {
+function StoryPanel({ bio, instruments, keyFact }: Omit<MemberTabsProps, "slug" | "highlights">) {
   return (
     <div className="space-y-5 short:space-y-3">
       <div className="space-y-3 text-base leading-relaxed text-bone/90 sm:text-lg short:space-y-2 short:text-[0.9375rem] short:leading-normal">
@@ -165,7 +164,6 @@ function StoryPanel({ bio, instruments, keyFact, photoCredit }: Omit<MemberTabsP
           ))}
         </ul>
       </div>
-      {photoCredit && <p className="text-sm text-bone-dim lg:hidden">Photo: {photoCredit}</p>}
     </div>
   );
 }

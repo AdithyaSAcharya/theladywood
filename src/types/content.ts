@@ -28,8 +28,6 @@ export interface Member {
   instruments: string[];
   image: StaticImageData;
   imageAlt: string;
-  /** Photographer to credit under the portrait, when the photo carries one. */
-  photoCredit?: string;
   shortBio: string;
   bio: string[];
   /** One number worth leading with, e.g. 1000+ concerts. */

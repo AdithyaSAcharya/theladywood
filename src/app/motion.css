@@ -389,3 +389,46 @@
     color: var(--color-ember);
   }
 }
+
+/* ---------- Logo loader (see LogoLoader.tsx) ---------- */
+@layer components {
+  .logo-loader-fill {
+    fill: var(--color-bone);
+    animation: logo-breathe 1.8s ease-in-out infinite;
+  }
+  .logo-loader-trace {
+    fill: none;
+    stroke: var(--color-ember);
+    stroke-width: 22;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    stroke-dasharray: 0.35 0.65;
+    animation: logo-trace 1.8s linear infinite;
+  }
+}
+
+/* A loader must still show that something is happening when the device asks to
+   reduce motion: there only the gentle breathing stays, and the moving line goes. */
+@media (prefers-reduced-motion: reduce) {
+  .logo-loader-fill {
+    animation: logo-breathe 1.8s ease-in-out infinite !important;
+  }
+  .logo-loader-trace {
+    display: none;
+  }
+}
+
+@keyframes logo-breathe {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+@keyframes logo-trace {
+  to {
+    stroke-dashoffset: -1;
+  }
+}
