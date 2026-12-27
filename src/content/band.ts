@@ -31,7 +31,7 @@ export const BAND_ACHIEVEMENTS: string[] = [
   "Film work on KGF: Chapter 2 and Salaar",
   "Shared the stage with S. P. Balasubrahmanyam, S. Janaki, K. S. Chithra, Hamsalekha and many more",
   "Hampi Utsava, Yuva Dasara, Alva's Jamboree and Bangalore Ganeshotsava",
-  "Performances in Dubai, Malaysia, South Africa, Singapore and the USA",
+  "Performances in the USA, Dubai, Abu Dhabi, South Africa, Singapore and Malaysia",
   "Sa Re Ga Ma Pa, Kannada Kogile and India's Got Talent on television",
   "A place in the Golden Book of World Records",
 ];

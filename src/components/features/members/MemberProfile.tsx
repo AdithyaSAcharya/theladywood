@@ -85,7 +85,7 @@ export async function MemberProfile({ params }: MemberProfileProps) {
           className="text-outline pointer-events-none absolute right-0 bottom-0 font-display text-[22cqi] leading-[0.8] font-black whitespace-nowrap uppercase opacity-40 select-none lg:opacity-70"
           {...revealStagger("letter", 50)}
         >
-          <SplitText by="letter" text={member.roleTitle} />
+          <SplitText by="letter" text={member.roleWord ?? member.roleTitle} />
         </p>
         <MemberTabs
           slug={member.slug}

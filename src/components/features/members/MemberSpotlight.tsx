@@ -45,7 +45,7 @@ export function MemberSpotlight({ member, index, total }: MemberSpotlightProps) 
         style={{ "--drift": mirrored ? "-10%" : "10%" } as CSSProperties}
         {...revealStagger("letter", 55)}
       >
-        <SplitText by="letter" text={member.roleTitle} />
+        <SplitText by="letter" text={member.roleWord ?? member.roleTitle} />
       </p>
 
       <Container className="relative mt-6 grid gap-10 lg:-mt-10 lg:grid-cols-12 lg:items-end lg:gap-16">

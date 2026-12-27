@@ -21,6 +21,8 @@ export interface Member {
   role: string;
   /** What she is called on stage, shown large in the line-up, e.g. "Flautist". */
   roleTitle: string;
+  /** The one word drawn huge behind her, when roleTitle is too long for it, e.g. "Drummer". */
+  roleWord?: string;
   /** Her part in the band's sound, from the band profile, e.g. "The Virtuoso". */
   nickname: string;
   /** The feel she brings, e.g. "Ethereal & Melodic". */
