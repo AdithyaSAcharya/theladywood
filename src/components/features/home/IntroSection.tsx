@@ -29,7 +29,7 @@ export function IntroSection() {
             <SplitText by="letter" text="Meet the band" />
           </p>
           <h2 id="intro-title" className="text-6xl sm:text-7xl" {...revealStagger("word", 110)}>
-            <SplitText mask text="Classical soul, rock energy" />
+            <SplitText mask text="Filmi hits, fusion twist" />
           </h2>
           <p className="mt-6 text-xl leading-relaxed text-bone/90" {...revealStagger("blur", 22)}>
             <SplitText text={BAND_INTRO} />

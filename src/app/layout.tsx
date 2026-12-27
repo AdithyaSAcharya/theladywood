@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     "The Ladywood",
     "live band",
     "all-female band",
-    "Indian classical rock fusion",
+    "filmi fusion band",
     "band for wedding",
     "band for events",
   ],

@@ -11,7 +11,7 @@ export function musicGroupJsonLd(members: Member[]): JsonLd {
     url: SITE_CONFIG.url,
     description: SITE_CONFIG.description,
     ...(SITE_CONFIG.email && { email: SITE_CONFIG.email }),
-    genre: ["Indian classical fusion", "Contemporary rock"],
+    genre: ["Filmi", "Fusion"],
     sameAs: SOCIAL_LINKS.map((link) => link.href),
     member: members.map((member) => ({
       "@type": "OrganizationRole",

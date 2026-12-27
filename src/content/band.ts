@@ -20,8 +20,8 @@ export const BAND_STORY: string[] = [
 ];
 
 export const BAND_SOUND = {
-  genres: ["Filmy", "Classical", "Folk", "Rock"],
-  text: "From the soul-stirring depth of classical roots to the nostalgic charm of Filmy hits, the raw earthiness of Folk to the electric pulse of modern rock.",
+  genres: ["Filmi", "Classical", "Folk", "Rock"],
+  text: "From the soul-stirring depth of classical roots to the nostalgic charm of Filmi hits, the raw earthiness of Folk to the electric pulse of modern rock.",
 };
 
 export const BAND_VISION =

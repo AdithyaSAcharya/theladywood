@@ -51,7 +51,7 @@ export default function OpenGraphImage() {
           THE <span style={{ color: "#ff5b3a", marginLeft: 28 }}>LADYWOOD</span>
         </div>
         <div style={{ display: "flex", marginTop: 20, fontSize: 34, color: "#efe9dc" }}>
-          All-female · Indian Classical soul · Contemporary Rock energy
+          All-female · High-energy filmi hits · Modern fusion twist
         </div>
       </div>
     </div>,

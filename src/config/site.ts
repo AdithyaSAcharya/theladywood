@@ -7,12 +7,11 @@ import type { NavItem, SocialLink } from "@/types/content";
 const VERCEL_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 export const SITE_CONFIG = {
   name: "The Ladywood",
-  title: "The Ladywood · Indian Classical meets Contemporary Rock",
+  title: "The Ladywood · High-energy filmi hits with a modern fusion twist",
   /** The band's own line. */
-  tagline:
-    "An all-female powerhouse delivering a seamless blend of Indian Classical soul and Contemporary Rock energy.",
+  tagline: "An all-female powerhouse delivering high-energy filmi hits with a modern fusion twist.",
   description:
-    "The Ladywood is an all-female powerhouse delivering a seamless blend of Indian Classical soul and Contemporary Rock energy. See some of our shows, meet the band and book us for your festival, venue, wedding or private event.",
+    "The Ladywood is an all-female powerhouse delivering high-energy filmi hits with a modern fusion twist. See some of our shows, meet the band and book us for your festival, venue, wedding or private event.",
   instagramHandle: "the_ladywood",
   /** The site's public address. Set NEXT_PUBLIC_SITE_URL once the band has its own domain. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? (VERCEL_URL ? `https://${VERCEL_URL}` : "https://theladywood.vercel.app"),
