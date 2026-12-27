@@ -5,7 +5,9 @@ import priya from "@/assets/images/members/priya.jpg";
 import varsha from "@/assets/images/members/varsha.jpg";
 
 // Names, roles, bios and credits come from the band's own profile (The Ladywood Profile),
-// in the order it introduces them. Handles and photos come from the band's Instagram.
+// in the order it introduces them, with later corrections from the members themselves
+// (Prarthana's from her own profile, "Prarthana Melody"). Handles come from the band's
+// Instagram; photos from Instagram and the members.
 
 export const MEMBERS: Member[] = [
   {
@@ -18,7 +20,7 @@ export const MEMBERS: Member[] = [
     vibe: "Ethereal & Melodic",
     instruments: ["Flute", "Vocals"],
     image: varsha,
-    imageAlt: "Varsha playing a bamboo flute against a grey studio backdrop",
+    imageAlt: "Varsha seated with her bamboo flute against a grey studio backdrop",
     shortBio: "A classically trained flautist and playback singer, from classical grace to modern flair.",
     bio: [
       "Varsha Acharya is a classically trained flautist whose journey with the flute began ten years ago, with dedicated training under her guru, Pt. Sameer Rao.",
@@ -94,7 +96,7 @@ export const MEMBERS: Member[] = [
     headlines: [
       "Performed with S. P. Balasubrahmanyam",
       "Collaborated with Arjun Janya, Gurukiran and V. Harikrishna",
-      "On TV in Kannada Kogile and Udaya Singers",
+      "On TV in Kannada Kogile and Udaya Singer Juniors",
     ],
     shortBio: "A singer and bass guitarist from a rich musical lineage, holding down the low end.",
     bio: [
@@ -105,7 +107,15 @@ export const MEMBERS: Member[] = [
       {
         label: "TV",
         title: "Television performances",
-        names: ["Kannada Kogile", "Udaya Singers", "Gaana Bajaana", "Haadu Karnataka", "Yede Tumbi Haaduvenu"],
+        names: ["Kannada Kogile", "Udaya Singer Juniors", "Gaana Bajaana", "Haadu Karnataka", "Ede Tumbi Haaduvenu"],
+      },
+      {
+        label: "Training",
+        title: "Mentorship and training",
+        points: [
+          "The devoted protégé of the legendary musician Sri Praveen Duth Stephen, under whose guidance she mastered the bass guitar.",
+          "Trained in vocals under Sri Venkatesh Alkod and Smt. Veena.",
+        ],
       },
       {
         label: "Legends",
@@ -122,14 +132,25 @@ export const MEMBERS: Member[] = [
           "Gurukiran",
           "Manikanth Kadri",
           "Sadhu Kokila",
-          "Shridhar V. Sambhram",
+          "Sridhar V. Sambram",
         ],
       },
       {
         label: "Stage",
         title: "Stage performances",
-        names: ["Hampi Utsava", "Kittur Utsava", "Yuva Dasara", "Bangalore Ganeshotsava", "Alva's Nudisiri"],
-        points: ["Graced the Dubai Kannada Sangha, and left her mark at the Delhi and Mumbai Kannada Sanghas."],
+        names: [
+          "Hampi Utsava",
+          "Kittur Utsava",
+          "Mysuru Yuva Dasara",
+          "Karavali Utsava",
+          "Bengaluru Festival",
+          "Bangalore Ganeshotsava",
+          "Alva's Nudisiri",
+        ],
+        points: [
+          "Graced the Dubai Kannada Sangha, and left her mark at the Delhi Kannada Sangha and the Mumbai Karnataka Sangha.",
+          "Took part in a cultural event from Karnataka in North Africa.",
+        ],
       },
     ],
     socials: [{ platform: "instagram", label: "Instagram", href: "https://www.instagram.com/prarthanamelody/" }],
@@ -145,7 +166,7 @@ export const MEMBERS: Member[] = [
     vibe: "Modern & Driving",
     instruments: ["Drums", "Percussion", "Rhythm pad"],
     image: priya,
-    imageAlt: "Dr. Priya Andrew smiling behind her drum kit, framed by cymbals",
+    imageAlt: "Dr. Priya Andrew smiling on stage at her red drum kit, drumsticks in hand",
     shortBio: "A female drummer and percussionist who learnt from her father, the powerhouse behind the kit.",
     bio: [
       "Dr. Priya Andrew learnt drums from her father, Phillips Andrew. Today she is an established female drummer and percussionist, and the one and only female drummer in Karnataka.",
