@@ -92,7 +92,7 @@ export const MEMBERS: Member[] = [
     vibe: "Deep & Groovy",
     instruments: ["Bass guitar", "Vocals"],
     image: prarthana,
-    imageAlt: "Prarthana smiling on stage with her bass guitar under blue stage lights",
+    imageAlt: "Prarthana smiling as she plays her five-string bass on stage",
     headlines: [
       "Performed with S. P. Balasubrahmanyam",
       "Collaborated with Arjun Janya, Gurukiran and V. Harikrishna",
@@ -160,14 +160,14 @@ export const MEMBERS: Member[] = [
     name: "Dr. Priya Andrew",
     shortName: "Priya",
     role: "Drums",
-    roleTitle: "Drummer & Percussionist",
+    roleTitle: "Lady Drummer & Percussionist",
     roleWord: "Drummer",
     nickname: "The Heartbeat",
     vibe: "Modern & Driving",
     instruments: ["Drums", "Percussion", "Rhythm pad"],
     image: priya,
     imageAlt: "Dr. Priya Andrew smiling on stage at her red drum kit, drumsticks in hand",
-    shortBio: "A female drummer and percussionist who learnt from her father, the powerhouse behind the kit.",
+    shortBio: "A lady drummer and percussionist who learnt from her father, the powerhouse behind the kit.",
     bio: [
       "Dr. Priya Andrew learnt drums from her father, Phillips Andrew. Today she is an established female drummer and percussionist, and the one and only female drummer in Karnataka.",
       "Beyond the kit, she is a versatile rhythm pad player who can play any genre of music. She started her career at a very young age and has grown into an exceptional artist.",
@@ -209,7 +209,7 @@ export const MEMBERS: Member[] = [
       {
         label: "TV",
         title: "Television performances",
-        names: ["Sa Re Ga Ma Pa", "Kannada Kogile", "India's Got Talent", "Super Queen"],
+        names: ["Kannada Kogile", "Sa Re Ga Ma Pa", "India's Got Talent", "Super Queen"],
       },
       {
         label: "Awards",
@@ -242,7 +242,7 @@ export const MEMBERS: Member[] = [
     vibe: "Sophisticated & Harmonic",
     instruments: ["Piano", "Keyboards"],
     image: bhuvaneshwari,
-    imageAlt: "Bhuvaneshwari seated at a piano, smiling",
+    imageAlt: "Bhuvaneshwari on stage at her keyboard rig with a laptop",
     shortBio: "A pianist and programmer at home in film, folk, Western classical and light music.",
     bio: [
       "Bhuvaneshwari Balaram is the only female keyboardist in Karnataka skilled to play film, folk, Western classical and light music alike.",

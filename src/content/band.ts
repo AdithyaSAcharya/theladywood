@@ -15,7 +15,7 @@ export const BAND_STATS: Stat[] = [
 
 export const BAND_STORY: string[] = [
   "The Ladywood is an all-female collective of elite instrumentalists redefining the landscape of contemporary folk and fusion.",
-  "By weaving together the delicate breath of the flute with the complex percussive language of the tabla, and grounding it in modern rock and jazz foundations, the band creates a multilingual tapestry of sound.",
+  "By weaving together the delicate breath of the flute with the driving pulse of the drums, and grounding it in modern rock and jazz foundations, the band creates a multilingual tapestry of sound.",
   "Each member is a master of her craft, resulting in a performance that is as technically breathtaking as it is culturally profound.",
 ];
 

@@ -6,6 +6,7 @@ import { BookingCta } from "@/components/features/contact/BookingCta";
 import { MemberCard } from "@/components/features/members/MemberCard";
 import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/ui/PageHero";
+import { SITE_CONFIG } from "@/config/site";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
@@ -41,6 +42,7 @@ export default function AboutPage() {
               </span>
             </h2>
             <div className="mt-8 space-y-6 text-lg leading-relaxed text-bone/90" {...revealStagger()}>
+              <p className="text-2xl leading-snug font-medium text-bone sm:text-3xl">{SITE_CONFIG.tagline}</p>
               {BAND_STORY.map((paragraph) => (
                 <p key={paragraph.slice(0, 24)}>{paragraph}</p>
               ))}
