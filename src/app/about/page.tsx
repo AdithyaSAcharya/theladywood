@@ -1,6 +1,6 @@
 import Image from "next/image";
 import about from "@/assets/images/shows/2025-08-matecia-2.jpg";
-import bandOnStage from "@/assets/images/shows/2026-11-koppa-3.jpg";
+import ourStory from "@/assets/images/our-story.jpg";
 import { StatList } from "@/components/features/band/StatList";
 import { BookingCta } from "@/components/features/contact/BookingCta";
 import { MemberCard } from "@/components/features/members/MemberCard";
@@ -29,8 +29,8 @@ export default function AboutPage() {
         label="About the band"
         title="Our story"
         intro={BAND_INTRO}
-        image={bandOnStage}
-        imageAlt="The Ladywood in festive silk on a red stage, with a hand drum, drumsticks, a bass guitar, a bamboo flute, a keyboard and an electric guitar"
+        image={ourStory}
+        imageAlt="The four members of The Ladywood in matching denim, smiling and making peace signs"
       />
 
       <section aria-labelledby="story-title" className="py-20 sm:py-28">
