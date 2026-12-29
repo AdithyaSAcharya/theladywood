@@ -39,7 +39,28 @@ export default function ContactPage() {
         <Container className="grid gap-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-20">
           <div {...reveal("up")}>
             <h2 className="mb-8 text-5xl sm:text-6xl">Booking enquiry</h2>
-            <ContactForm whatsappHref={whatsapp} email={SITE_CONFIG.email} instagramHref={INSTAGRAM_HREF} />
+            {SITE_CONFIG.email ? (
+              <ContactForm email={SITE_CONFIG.email} />
+            ) : (
+              <p className="max-w-xl text-lg text-bone/85">
+                Our booking email is on its way. Until then, message us
+                {INSTAGRAM_HREF && (
+                  <>
+                    {" "}
+                    on{" "}
+                    <a
+                      href={INSTAGRAM_HREF}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold underline"
+                    >
+                      Instagram
+                    </a>
+                  </>
+                )}{" "}
+                with your event date, city and a few details.
+              </p>
+            )}
           </div>
 
           <aside className="space-y-10 lg:pt-4" {...revealStagger()}>

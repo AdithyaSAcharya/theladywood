@@ -5,6 +5,13 @@ import type { NavItem, SocialLink } from "@/types/content";
  * known yet stays empty, and everything that uses it stays hidden.
  */
 const VERCEL_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
+/**
+ * The band's booking email, kept in the code so it works without any hosting
+ * settings. The enquiry form writes to it, and it shows on the contact page and
+ * in the footer. While it is empty, the form and every email link stay hidden.
+ */
+const BOOKING_EMAIL = "";
 export const SITE_CONFIG = {
   name: "The Ladywood",
   title: "The Ladywood · High-energy filmi hits with a modern fusion twist",
@@ -17,8 +24,8 @@ export const SITE_CONFIG = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? (VERCEL_URL ? `https://${VERCEL_URL}` : "https://theladywood.vercel.app"),
   locale: "en_IN",
   country: "IN",
-  /** The band's booking email. While it is empty, every email link stays hidden. */
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ?? "",
+  /** The booking email: NEXT_PUBLIC_CONTACT_EMAIL if set, otherwise BOOKING_EMAIL. */
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || BOOKING_EMAIL,
   /**
    * The band's number with country code, e.g. "+91 98123 45678", used for the
    * phone link and every WhatsApp button. While it is empty, both stay hidden.

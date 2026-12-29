@@ -15,6 +15,3 @@ export const CONTACT_LIMITS = {
   message: 2000,
   minMessage: 10,
 } as const;
-
-/** Hidden field that people never fill in; bots usually do. */
-export const HONEYPOT_FIELD = "website";

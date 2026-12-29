@@ -7,12 +7,14 @@ interface CopyButtonProps {
   value: string;
   /** What is being copied, for the button's accessible name, e.g. "email address". */
   label: string;
+  /** Visible text, when "Copy" alone would be unclear, e.g. "Copy enquiry". */
+  text?: string;
 }
 
 const RESET_AFTER_MS = 2000;
 
 /** Copies a value to the clipboard and confirms with a tick for a moment. */
-export function CopyButton({ value, label }: CopyButtonProps) {
+export function CopyButton({ value, label, text = "Copy" }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -26,7 +28,7 @@ export function CopyButton({ value, label }: CopyButtonProps) {
       await navigator.clipboard.writeText(value);
       setCopied(true);
     } catch {
-      // Clipboard blocked: the address is still on screen to select by hand.
+      // Clipboard blocked: the text is still on screen or in the email draft.
     }
   }
 
@@ -40,7 +42,7 @@ export function CopyButton({ value, label }: CopyButtonProps) {
       <span key={String(copied)} className="animate-fade-in">
         <Icon name={copied ? "check" : "copy"} size={16} />
       </span>
-      <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+      <span aria-live="polite">{copied ? "Copied" : text}</span>
     </button>
   );
 }

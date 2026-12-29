@@ -53,18 +53,17 @@ All words, dates and pictures live in a few files, so updating the site never me
 
 ## Booking emails
 
-The form posts to `/api/contact`, which validates every field again on the server, ignores bots through a hidden honeypot field, and sends the enquiry through [Resend](https://resend.com). Replying to the email replies to the person who sent it.
+The form sends nothing itself. It checks the details, then opens the visitor's own email app with the enquiry written out to the band's booking address (`BOOKING_EMAIL` in `src/config/site.ts`). The visitor presses send there, so the enquiry arrives from their own address and replying goes straight to them. It needs no server, email service or hosting settings. For anyone whose device has no email app, the page offers the enquiry text and the address to copy.
 
-Set in your hosting environment:
+While the booking address is empty, the contact page shows a note pointing to Instagram in place of the form.
 
-- `RESEND_API_KEY` — from Resend
-- `CONTACT_FROM_EMAIL` — a sender on a domain verified in Resend, e.g. `The Ladywood <website@your-domain>`
-- `CONTACT_TO_EMAIL` — where enquiries go (comma-separate several); defaults to `NEXT_PUBLIC_CONTACT_EMAIL`
+Optional settings in the hosting environment:
+
+- `NEXT_PUBLIC_CONTACT_EMAIL` — overrides `BOOKING_EMAIL`
 - `NEXT_PUBLIC_SITE_URL` — the live URL, used for canonical links and the sitemap; on Vercel it defaults to the project's production address
-- `NEXT_PUBLIC_CONTACT_EMAIL` — the band's booking email; shown on the contact page and in the footer once set
 - `NEXT_PUBLIC_CONTACT_NUMBER` — the band's number with country code; shows the phone link and WhatsApp buttons
 
-Without the Resend settings, development logs enquiries to the terminal, and production shows the visitor a message pointing to Instagram (and to the email and WhatsApp, once they are set) instead.
+To have enquiries sent straight from the site later (no email app needed), the earlier Resend version is in the git history: `src/app/api/contact/route.ts` and `src/lib/email.ts`.
 
 ## Before launch
 
