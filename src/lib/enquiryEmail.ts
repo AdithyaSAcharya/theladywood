@@ -24,6 +24,21 @@ export function enquiryEmail(enquiry: ContactEnquiry): { subject: string; body: 
   };
 }
 
+/**
+ * Gmail's compose page in the browser with the enquiry filled in. Works for
+ * anyone signed in to Gmail, with no email app set up on the device.
+ */
+export function enquiryGmailHref(to: string, enquiry: ContactEnquiry): string {
+  const { subject, body } = enquiryEmail(enquiry);
+  // encodeURIComponent, not URLSearchParams: Gmail can show a "+" for each space.
+  const query = [
+    `to=${encodeURIComponent(to)}`,
+    `su=${encodeURIComponent(subject)}`,
+    `body=${encodeURIComponent(body)}`,
+  ];
+  return `https://mail.google.com/mail/?view=cm&fs=1&${query.join("&")}`;
+}
+
 /** A mailto: link that opens the visitor's email app with the enquiry filled in. */
 export function enquiryMailto(to: string, enquiry: ContactEnquiry): string {
   const { subject, body } = enquiryEmail(enquiry);

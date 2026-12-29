@@ -7,7 +7,8 @@ import { describedBy, FormField, inputClass } from "@/components/features/contac
 import { buttonClass } from "@/components/ui/ButtonLink";
 import { Icon } from "@/components/ui/Icon";
 import { parseContactEnquiry, type ContactErrors } from "@/lib/contact";
-import { enquiryEmail, enquiryMailto } from "@/lib/enquiryEmail";
+import { enquiryEmail, enquiryGmailHref, enquiryMailto } from "@/lib/enquiryEmail";
+import type { EmailDraft } from "@/components/features/contact/EmailDraftReady";
 
 interface ContactFormProps {
   /** The band's booking address the enquiry is written to. */
@@ -21,7 +22,7 @@ interface ContactFormProps {
  */
 export function ContactForm({ email }: ContactFormProps) {
   const [errors, setErrors] = useState<ContactErrors>({});
-  const [draft, setDraft] = useState<{ href: string; text: string } | null>(null);
+  const [draft, setDraft] = useState<EmailDraft | null>(null);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -36,16 +37,30 @@ export function ContactForm({ email }: ContactFormProps) {
 
     setErrors({});
     const { subject, body } = enquiryEmail(checked.data);
-    const href = enquiryMailto(email, checked.data);
-    setDraft({ href, text: `${subject}\n\n${body}` });
-    window.location.href = href;
+    const submitter = (event.nativeEvent as SubmitEvent).submitter;
+    const via = submitter instanceof HTMLButtonElement && submitter.value === "app" ? "app" : "gmail";
+    const next: EmailDraft = {
+      via,
+      gmailHref: enquiryGmailHref(email, checked.data),
+      mailtoHref: enquiryMailto(email, checked.data),
+      text: `${subject}\n\n${body}`,
+      blocked: false,
+    };
+
+    if (via === "gmail") {
+      // Gmail opens in a new tab, so the site stays open behind it.
+      const tab = window.open(next.gmailHref, "_blank");
+      if (tab) tab.opener = null;
+      else next.blocked = true;
+    } else {
+      window.location.href = next.mailtoHref;
+    }
+    setDraft(next);
   }
 
   return (
     <>
-      {draft && (
-        <EmailDraftReady to={email} mailtoHref={draft.href} text={draft.text} onStartOver={() => setDraft(null)} />
-      )}
+      {draft && <EmailDraftReady to={email} draft={draft} onStartOver={() => setDraft(null)} />}
       {/* Hidden, not removed, while the draft is open, so "Change my enquiry" brings back what they typed. */}
       <form
         onSubmit={handleSubmit}
@@ -163,11 +178,14 @@ export function ContactForm({ email }: ContactFormProps) {
         </FormField>
 
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4 sm:col-span-2">
-          <button type="submit" className={buttonClass("primary")}>
-            Write my email <Icon name="arrow-right" size={20} />
+          <button type="submit" name="via" value="gmail" className={buttonClass("primary")}>
+            Send with Gmail <Icon name="arrow-right" size={20} />
           </button>
-          <p id="form-note" className="text-sm text-bone-dim">
-            This opens your email app with your enquiry written out to us. Press send there.
+          <button type="submit" name="via" value="app" className={buttonClass("outline")}>
+            <Icon name="mail" size={20} /> Use my email app
+          </button>
+          <p id="form-note" className="w-full text-sm text-bone-dim">
+            Either way, your enquiry opens as an email written out to us. Just press send.
           </p>
         </div>
       </form>
