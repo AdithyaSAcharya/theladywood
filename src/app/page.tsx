@@ -21,12 +21,15 @@ export default function HomePage() {
       <LineUp />
       <RecentShows />
 
-      <section aria-labelledby="testimonials-title" className="py-20 sm:py-28">
-        <Container>
-          <SectionHeading id="testimonials-title" label="Kind words" title="What organisers say" />
-          <TestimonialCarousel testimonials={TESTIMONIALS} />
-        </Container>
-      </section>
+      {/* Shown once there are real quotes in src/content/testimonials.ts. */}
+      {TESTIMONIALS.length > 0 && (
+        <section aria-labelledby="testimonials-title" className="py-20 sm:py-28">
+          <Container>
+            <SectionHeading id="testimonials-title" label="Kind words" title="What organisers say" />
+            <TestimonialCarousel testimonials={TESTIMONIALS} />
+          </Container>
+        </section>
+      )}
 
       <BookingCta />
     </>
