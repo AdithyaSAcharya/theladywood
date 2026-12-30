@@ -11,7 +11,7 @@ const VERCEL_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL;
  * settings. The enquiry form writes to it, and it shows on the contact page and
  * in the footer. While it is empty, the form and every email link stay hidden.
  */
-const BOOKING_EMAIL = "adithyasacharya292@gmail.com";
+const BOOKING_EMAIL = "varshaacharya.flute@gmail.com";
 export const SITE_CONFIG = {
   name: "The Ladywood",
   title: "The Ladywood · High-energy filmi hits with a modern fusion twist",
